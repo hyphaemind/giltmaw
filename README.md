@@ -1,15 +1,11 @@
-# Giltmaw: The Emerald Dragon
+# Grimmaw
 
-A twelve-spin arcade raid beneath a stained-glass dragon. Line up relics, collect emeralds and wake Giltmaw when crowns fill the vault.
+A five-reel, four-row arcade hunt in a medieval keep. Break three scales before you run out of provisions. There are no wagers, purchases or cash value.
 
-**Play:** Download `index.html` and open it in a browser. All art, styles and logic are embedded. No installation, network, audio, account or purchases.
+Open `index.html` in a browser, even offline. Press the round spin dial to play. The book button opens rules and current resources; the motion button pauses animation. All art and scripts are embedded in the standalone build.
 
-- Each of three rows scores 6, 12 or 24 treasure for 3, 4 or 5 matching symbols starting at the left edge.
-- Every third emerald triggers Dragonfire, worth 8 plus 4 per visible crown. Unused charge carries forward within the raid.
-- After twelve spins the vault closes. A new raid shuffles the same twelve boards and their rows. Treasure is an arcade score, not a wager.
+- **Swords** — three or more from the left on a row crack a scale and grant a free spin. Play it with the same dial; it costs no provision and doubles line marks.
+- **Emeralds** — three on the same board trigger breath, worth eight marks plus four per visible crown.
+- **Rows** — three, four or five matching relics from the left score 6, 12 or 24 marks. An unmatched sword never hits the dragon. Only settled outcomes trigger combat effects.
 
-**Preview Dragonfire** under the portrait plays the cast without advancing the raid. **Pause motion** stops the character and effects; system reduced-motion settings are respected.
-
-## Development
-
-`node test.cjs` checks scoring and complete raids. `python build.py` assembles the standalone HTML from `src/`, `art/` and `engine.js`. No runtime dependencies. Original vector art; no assets taken from the reference games.
+`python build.py` rebuilds the offline game. `node test.cjs` checks scoring, resource accounting and complete hunts. `node deck-stats.cjs` reports the composition of both decks. Design details are in `games/giltmaw/design/DESIGN_SPEC.md`.

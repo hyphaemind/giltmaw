@@ -1,17 +1,8 @@
-const assert = require('node:assert/strict');
-require('./engine.js');
-const {score,raid}=globalThis.Gilt;
-const r=score(['KKKCE','CSOTE','OSCTK'],0);
-assert.equal(r.line,6);assert.deepEqual(r.hits,[{row:0,n:3}]);assert.equal(r.bonus,0);assert.equal(r.charge,2);
-const f=score(['KKKCE','CSOTE','OSCTK'],1);
-assert.equal(f.bonus,20);assert.equal(f.line,6);assert.equal(f.total,26);assert.equal(f.charge,0);
-assert.equal(score(['CSSSS','SOOOO','OTTTC'],0).line,0);
-assert.equal(score(['SSSSK','OOOOO','TCKOS'],0).line,36);
-for(let i=0;i<500;i++){
- const deck=raid();assert.equal(deck.length,12);assert.equal(new Set(deck.map(b=>[...b].sort().join(':'))).size,12);
- let charge=0,fire=0,gems=0,line=0;
- for(const b of deck){assert.equal(b.length,3);for(const row of b)assert.match(row,/^[KCSOTE]{5}$/);
- const r=score(b,charge);charge=r.charge;fire+=r.fire;gems+=r.gems;line+=r.line;assert.equal(r.total,r.line+r.bonus);}
- assert.equal(fire,Math.floor(gems/3));assert.equal(charge,gems%3);assert.equal(line,72);
-}
-console.log('Scoring, charge carry, bonus settlement, reachable symbols and 500 complete raids passed.');
+const assert=require('node:assert/strict');require('./engine.js');const g=globalThis.Gilt;assert.equal(typeof g.settle,'function');
+const miss=['KOSCT','CSOTK','OTKKS','TCKOS'];const swords=[...miss.slice(0,3),'SSSTO'];const fire=['EKOCT','KEOST','TKESC','COTSK'];
+let s=g.start();assert.equal(g.settle(s,miss).damage,0);assert.equal(g.settle(s,['KSSSS',...miss.slice(1)]).freeAward,0);
+let hit=g.settle(s,swords);assert.deepEqual(hit.next,{armor:2,supply:7,free:1,marks:6,done:false});assert.equal(hit.hits[0].row,3);
+const free=g.settle(hit.next,['KKKKK',...miss.slice(1)]);assert.deepEqual(free.next,{armor:2,supply:7,free:0,marks:54,done:false});
+const breath=g.settle(s,fire);assert.equal(breath.bonus,20);assert.equal(breath.damage,0);assert.equal(breath.freeAward,0);
+const last=g.settle({...s,armor:1,supply:1},swords);assert.equal(last.next.done,false);const end=g.settle(last.next,miss);assert.equal(end.next.done,true);assert.throws(()=>g.settle(end.next,miss));
+let victory=0,retreat=0;for(let i=0;i<500;i++){const d=g.deck();let h=g.start(),n=0;for(const b of [...d.base,...d.extra]){assert.equal(b.length,4);b.forEach(row=>assert.match(row,/^[KCOSTE]{5}$/));}while(!h.done){const b=(h.free?d.extra:d.base).pop();assert.ok(b);h=g.settle(h,b).next;assert.ok(++n<=11);assert.ok(h.free>=0&&h.supply>=0&&h.armor>=0);}if(h.armor)retreat++;else victory++;}assert.ok(retreat&&victory);console.log({hunts:500,victory,retreat});
