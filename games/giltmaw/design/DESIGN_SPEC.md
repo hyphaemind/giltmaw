@@ -8,10 +8,10 @@ Five reels, three rows, three horizontal lines. On each row a run of 3/4/5 ident
 ## Choreography
 | State | Entry | Presentation | Exit |
 |---|---|---|---|
-| Vault at rest | Entry or settlement | Dragon in an emerald rose window, engraved gold rails, visible charge and spin counter | Manual Spin |
+| Vault at rest | Entry or settlement | Independently breathing head, fanning wing and blinking eye in an emerald rose window, engraved gold rails, visible charge and spin counter | Manual Spin |
 | Reel travel | Accepted Spin | Five staggered illuminated strips; no cues based on future results | Last reel lands |
-| Line award | Paid run | Outline only the contributing cells | Score settles |
-| Dragonfire | Third charge | Gilt wing sweeps the cabinet; dragon and crowns light up; score and explanation stay readable | Return to rest or close raid |
+| Line award | Paid run | Trace the awarded row, pop its relics and send coins to the score counter | Score settles |
+| Dragonfire | Third charge | Giltmaw rears back and casts a layered emerald flame from the mouth toward a visible crown; the rune and Dragonfire title resolve over the reels | Return to rest or close raid |
 | Vault closed | Twelfth spin | Final treasure and explicit new-raid control | New raid |
 
 Reduced motion removes travel and sweeps. Native rules dialog explains both scoring paths. Audio: silent throughout; all information carried by shape, text and color.

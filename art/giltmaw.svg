@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="540" viewBox="0 0 480 540" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="540" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 540" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
 <title id="title">The Emerald Dragon</title><desc id="desc">An emerald dragon in right-facing profile, crowned in horn and gold, coils inside a stained-glass forest chapel.</desc>
 <defs>
 <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -880,6 +880,7 @@
 <circle cx="438" cy="483" r="1.3" class="p64 p65"/>
 <circle cx="194" cy="476" r="1.3" class="p64 p65"/>
 <circle cx="198" cy="474" r="1.3" class="p64 p65"/>
+<g id="wyrm-wing">
 <path d="M164 417C132 404 105 388 82 363C74 354 58 345 44 345C56 316 59 286 50 264L36 231Q59 239 71 250C73 221 65 185 48 154Q78 158 92 179C88 145 79 110 57 82C95 90 119 114 129 150Q137 143 134 123C155 135 169 158 174 184C180 181 188 175 188 160C210 179 212 216 199 243C167 304 143 351 164 417Z" fill="url(#wing)" stroke="#111522" stroke-width="5"/>
 <path d="M164 417C132 404 105 388 82 363C74 354 58 345 44 345C56 316 59 286 50 264L36 231Q59 239 71 250C73 221 65 185 48 154Q78 158 92 179C88 145 79 110 57 82C95 90 119 114 129 150Q137 143 134 123C155 135 169 158 174 184C180 181 188 175 188 160C210 179 212 216 199 243C167 304 143 351 164 417Z" stroke="#9f755d" stroke-width="1.05" class="p0"/>
 <path d="M59 86Q103 99 126 150Q117 159 112 175Q92 127 59 86Z" fill="url(#w2)" class="p66 p20"/>
@@ -927,6 +928,7 @@
 <path d="M60 171Q89 192 98 222L84 201Z" fill="#f8bc90" opacity=".14"/>
 <path d="M48 242Q69 252 77 274L67 264Z" fill="#f8bc90" opacity=".14"/>
 <path d="M141 143Q153 153 161 174L155 192Q153 169 141 143Z" fill="#f8bc90" opacity=".14"/>
+</g>
 <path d="M167 225Q139 217 116 194Q125 227 145 251L158 251Z" class="p6a p6b p6c"/>
 <path d="M119 201Q133 221 155 238L147 244Q131 227 119 201Z" class="p63 p6d"/>
 <path d="M145 250Q124 247 103 229Q115 257 132 274L144 272Z" class="p6e p6b p6c"/>
@@ -1816,6 +1818,7 @@
 <path d="M251 491Q264 511 267 529" stroke="#e0bc7e" class="p0 p26 p3a"/>
 <path d="M227 374Q246 400 278 421" stroke="#e0bc7e" class="p0 p26 p3a"/>
 <path d="M284 426Q343 463 371 507" stroke="#e0bc7e" class="p0 p26 p3a"/>
+<g id="wyrm-head">
 <path d="M239 183C249 166 261 156 266 144C272 130 275 116 274 104C287 128 282 144 274 159C284 153 294 145 299 136Q297 158 277 172L267 190Z" stroke="#131925" stroke-width="4" class="p6a"/>
 <path d="M215 188C214 166 209 148 208 130C205 108 197 93 185 81C209 88 220 101 227 122C232 109 234 94 231 77C246 95 245 116 239 134C248 145 248 162 257 180L247 193Z" stroke="#131925" stroke-width="4" class="p6a"/>
 <path d="M190 204C169 188 164 167 156 147C145 122 130 98 110 77C138 87 158 102 173 126C172 109 164 87 156 74C178 90 189 106 192 128L193 145C204 155 217 171 220 193Z" stroke="#131925" stroke-width="4" class="p6a"/>
@@ -1920,6 +1923,7 @@
 <path d="M230 309L240 302L252 302L244 310L230 317Z" class="p6f p74 paa"/>
 <path d="M278 305L290 298L303 296L298 302L289 305Z" class="p8b p74 paa"/>
 <path d="M212 216Q226 207 237 204Q252 198 266 198L282 201L276 212L269 225Q261 234 247 235L228 229L219 224Z" fill="url(#inkgreen)" stroke="#0a202b" class="p72"/>
+<g id="wyrm-eye">
 <path d="M229 218Q239 205 258 204L273 206L270 214Q264 225 251 227Q236 226 229 218Z" fill="#161a23" stroke="#091723" stroke-width="2.5"/>
 <path d="M233 217Q245 207 259 207L270 208Q266 219 254 224Q242 223 233 217Z" fill="url(#iris)" stroke="#bc7548" class="pab"/>
 <clipPath id="iris-cut"><path d="M233 217Q245 207 259 207L270 208Q266 219 254 224Q242 223 233 217Z"/></clipPath>
@@ -1964,6 +1968,7 @@
 <circle cx="251" cy="213" r="1.75" fill="#fff8cc"/>
 <circle cx="253.2" cy="214.2" r="0.59" fill="#fff8d8"/>
 <circle cx="261" cy="217.5" r="0.66" fill="#fff2a5"/>
+</g>
 </g>
 <path d="M208 213L222 198L241 188L256 187L273 191L289 199L280 204L266 202L256 202L243 205L233 209L224 216L216 219Z" stroke="#132b2d" stroke-width="1.5" class="p73"/>
 <path d="M212 212L225 199L246 191L258 190L270 193L279 198L264 197L248 198L238 201L224 209Z" class="pa7"/>
@@ -2080,6 +2085,8 @@
 <circle cx="346" cy="234" r="0.65" fill="#dee9a8" class="pb4"/>
 <circle cx="350" cy="233" r="0.68" fill="#a8bd8f" class="pb4"/>
 <circle cx="377" cy="235" r="0.75" fill="#eddba7" class="pb4"/>
+<circle id="muzzle" cx="374" cy="254" r="1" opacity="0"/>
+</g>
 <rect width="480" height="540" fill="url(#stip)" opacity=".33" pointer-events="none"/>
 </g>
 <path d="M26 518V219C26 134 73 80 142 51C186 33 216 23 240 9C264 23 294 33 338 51C407 80 454 134 454 219V518Q454 527 445 527H35Q26 527 26 518Z" stroke="#130f1e" stroke-width="8.9" class="p0"/>
