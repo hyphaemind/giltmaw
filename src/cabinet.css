@@ -410,7 +410,7 @@ button:focus-visible { outline: 2px solid #ffcf9a; outline-offset: 4px; }
 #legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
 #legend svg { width: 12%; min-width: 32px; height: 38px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
   body { background-position: 59% center; }
   main { width: min(calc(100% - 18px), 570px); padding-block: 12px 23px; }
   .mast { margin-bottom: 10px; gap: 10px; }
@@ -435,19 +435,30 @@ button:focus-visible { outline: 2px solid #ffcf9a; outline-offset: 4px; }
   .readout { padding-left: 8px; }
   #spin { --dial: 64px; margin-inline: 2px; }
 }
-@media (max-width: 760px) and (max-height: 660px) {
+@media (max-width: 760px) and (max-height: 660px) and (orientation: portrait) {
   main { padding-block: 8px 16px; }
   .mast { margin-bottom: 8px; }
   .mast h1 { font-size: clamp(41px, 12vw, 64px); }
   .portrait { height: clamp(106px, 23.5svh, 137px); }
 }
-@media (max-height: 560px) and (min-width: 761px) {
+@media (max-height: 560px) and (min-width: 541px) {
   main { padding-block: 12px 19px; }
   .mast { margin-bottom: 9px; }
   .mast h1 { font-size: 58px; }
   #grid { --reel-height: max(204px, calc(100svh - 225px)); }
   #spin { --dial: 62px; }
   .dock { min-height: 61px; margin-top: 10px; }
+}
+@media (max-height: 456px) and (min-width: 541px) {
+  main { padding-block: 3px 6px; width: min(96%, 940px); }
+  .mast { margin-bottom: 5px; }
+  .mast h1 { font-size: clamp(29px, 9svh, 41px); }
+  .cab { padding: 4px; gap: 4px; }
+  .machine { padding: 3px; }
+  #grid { --reel-height: calc(100svh - 158px); }
+  .dock { margin-top: 7px; min-height: 53px; padding: 4px 9px; }
+  #spin { --dial: 52px; }
+  #free { font-size: .88rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .boot .mast h1, .boot .reel, .plate::after, .plate #wyrm-head, .plate #wyrm-wing,

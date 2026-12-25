@@ -16,7 +16,8 @@ def settle(state, board):
     score = evaluate(board, free)
     damage = min(state['armor'], sum(h['symbol'] == 'S' for h in score['hits']))
     award = 0 if free else damage
-    total = score['line'] + score['bonus']
+    score['vault'] = rules['powers']['vault'] if free and not state['armor'] else 0
+    total = sum(score[k] for k in ('line', 'bonus', 'ignite', 'chest', 'vault'))
     armor = state['armor'] - damage
     supply = state['supply'] - int(not free)
     pending = state['free'] - int(free) + award

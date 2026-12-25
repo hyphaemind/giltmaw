@@ -29,7 +29,7 @@ const Stage = (() => {
       active();
     }
   }
-  $('.cab').addEventListener('click', skip);
+  document.addEventListener('click', e => { if (!e.target.closest('button,dialog')) skip(); });
   document.addEventListener('keydown', e => {
     if (!e.repeat && e.key === 'Escape' && !$('#guide').open) skip();
   });
@@ -215,7 +215,7 @@ const Stage = (() => {
     }
   }
 
-  function strike(blades, rows) {
+  function strike(blades, rows, armor) {
     const contact = 540;
     let impact;
     title('STEEL MEETS SCALE', 'Blade Strike');
@@ -239,6 +239,7 @@ const Stage = (() => {
       if (!impact) {
         impact = { x: target.x + b.left, y: target.y + b.top };
         portrait.classList.add('hurt');
+        Evolution.setArmor(armor, true);
       }
       const t = elapsed - contact;
       slash(cheek(b) || target, clamp(t / 340));
@@ -346,6 +347,22 @@ const Stage = (() => {
   }
 
   async function present(res, cues, ending) {
+    const entering = cues.some(c => c.type === 'vaultEnter');
+    const powers = cues.filter(c => ['chest', 'orb', 'ignite'].includes(c.type));
+    let exposed = false;
+    function enter() {
+      if (!exposed) Evolution.setVault(true);
+      exposed = true;
+    }
+    try {
+      await play(res, cues, ending, entering, powers, enter);
+    } finally {
+      if (res.damage) Evolution.setArmor(res.next.armor);
+      if (entering) enter();
+    }
+  }
+
+  async function play(res, cues, ending, entering, powers, enter) {
     if (!ctx || !grid || unavailable()) return;
     skipAfter = performance.now() + 400;
     skipped = false;
@@ -361,10 +378,10 @@ const Stage = (() => {
     }
     const strikeReady = cues.some(c => c.type === 'bladeStrike') && blades.size > 0 && portrait && head;
     const fireReady = cues.some(c => c.type === 'dragonfire') && portrait && muzzle;
-    if (strikeReady) await strike([...blades], rows);
+    if (strikeReady) await strike([...blades], rows, res.next.armor);
     if (skipped || unavailable()) return;
     if (fireReady) await breath(strikeReady ? [] : rows);
-    else if (!strikeReady && rows.length) {
+    else if (!strikeReady && rows.length && !powers.length) {
       await frame(740, (p, elapsed, b) => {
         paylines(rows, b, elapsed);
         for (const line of rows) for (const [i, cell] of line.entries()) {
@@ -372,6 +389,19 @@ const Stage = (() => {
           if (u > 0 && u < 1) sparks(at, u, 7);
         }
       });
+    }
+    if (powers.length && !skipped && !unavailable()) {
+      await frame(1450, (p, elapsed, b) => {
+        if (!strikeReady && !fireReady) paylines(rows, b, elapsed);
+        Evolution.relics(p, powers);
+      }, () => Evolution.relics(1, powers));
+    }
+    if (entering && !skipped && !unavailable()) {
+      skipAfter = performance.now() + 400;
+      await frame(2400, p => {
+        Evolution.sweep(p);
+        if (p >= .5) enter();
+      }, () => Evolution.sweep(1));
     }
     if (ending && !skipped && !unavailable()) await finale(ending);
   }

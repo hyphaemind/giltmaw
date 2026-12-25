@@ -17,4 +17,11 @@ def evaluate(board, free):
     breath = rules['breath']
     fire = gems >= breath['threshold']
     bonus = breath['base'] + breath['per_crown'] * crowns if fire else 0
-    return dict(hits=hits, line=int(result['totalWin']), fire=fire, bonus=bonus, gems=gems, crowns=crowns)
+    powers = rules['powers']
+    matched = {hit['symbol'] for hit in hits}
+    chest = powers['chest'] if 'K' in matched else 0
+    orb = powers['orb'] if 'O' in matched else 1
+    columns = [i for i, col in enumerate(zip(*board)) if 'C' in col] if 'T' in matched else []
+    return dict(hits=hits, line=int(result['totalWin']) * orb, fire=fire, bonus=bonus,
+                gems=gems, crowns=crowns, chest=chest, orb=orb, columns=columns,
+                ignite=len(columns) * powers['ignite_column'])

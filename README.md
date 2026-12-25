@@ -6,6 +6,8 @@ Open `index.html` in a browser, even offline. Press the round spin dial to play.
 
 - **Swords** — three or more from the left on a row crack a scale and grant a free spin. Play it with the same dial; it costs no provision and doubles line marks.
 - **Emeralds** — three on the same board trigger breath, worth eight marks plus four per visible crown.
+- **Keys, orbs and torches** — a key line opens a 12-mark chest. An orb line doubles all line marks once, stacking with free spins. A torch line ignites each column with a crown for four marks per column, not per crown.
+- **Ember Vault** — the third broken plate reveals the vault. Press the dial for a last free spin with 12 additional marks. Damage remains visible until the next hunt.
 - **Rows** — three, four or five matching relics from the left score 6, 12 or 24 marks. An unmatched sword never hits the dragon. Only settled outcomes trigger combat effects.
 
 ## Recorded arcade build
@@ -24,6 +26,7 @@ To regenerate the fixtures, use the bootstrapped `hyphaemind/slot-template` Pyth
 python games/giltmaw/tests/test_math.py
 python games/giltmaw/math/stage_fixtures.py
 python games/giltmaw/math/stage_fixtures.py --check
+python games/giltmaw/math/audit.py
 python build.py
 node test.cjs
 ```
