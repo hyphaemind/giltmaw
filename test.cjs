@@ -1,8 +1,37 @@
-const assert=require('node:assert/strict');require('./engine.js');const g=globalThis.Gilt;assert.equal(typeof g.settle,'function');
-const miss=['KOSCT','CSOTK','OTKKS','TCKOS'];const swords=[...miss.slice(0,3),'SSSTO'];const fire=['EKOCT','KEOST','TKESC','COTSK'];
-let s=g.start();assert.equal(g.settle(s,miss).damage,0);assert.equal(g.settle(s,['KSSSS',...miss.slice(1)]).freeAward,0);
-let hit=g.settle(s,swords);assert.deepEqual(hit.next,{armor:2,supply:7,free:1,marks:6,done:false});assert.equal(hit.hits[0].row,3);
-const free=g.settle(hit.next,['KKKKK',...miss.slice(1)]);assert.deepEqual(free.next,{armor:2,supply:7,free:0,marks:54,done:false});
-const breath=g.settle(s,fire);assert.equal(breath.bonus,20);assert.equal(breath.damage,0);assert.equal(breath.freeAward,0);
-const last=g.settle({...s,armor:1,supply:1},swords);assert.equal(last.next.done,false);const end=g.settle(last.next,miss);assert.equal(end.next.done,true);assert.throws(()=>g.settle(end.next,miss));
-let victory=0,retreat=0;for(let i=0;i<500;i++){const d=g.deck();let h=g.start(),n=0;for(const b of [...d.base,...d.extra]){assert.equal(b.length,4);b.forEach(row=>assert.match(row,/^[KCOSTE]{5}$/));}while(!h.done){const b=(h.free?d.extra:d.base).pop();assert.ok(b);h=g.settle(h,b).next;assert.ok(++n<=11);assert.ok(h.free>=0&&h.supply>=0&&h.armor>=0);}if(h.armor)retreat++;else victory++;}assert.ok(retreat&&victory);console.log({hunts:500,victory,retreat});
+const assert = require('node:assert/strict');
+const Player = require('./engine.js');
+const {books} = require('./games/giltmaw/frontend/src/fixtures/books.json');
+const player = new Player(books);
+const endings = new Set();
+let turns = 0;
+for (const book of books) {
+  let state = player.open();
+  assert.deepEqual(state, book.events[0].state);
+  for (const [i, event] of book.events.entries()) assert.equal(event.index, i);
+  while (!state.done) {
+    const {board, result, cues, ending} = player.next();
+    assert.equal(board.length, 4);
+    for (const row of board) assert.match(row, /^[KSOTEC]{5}$/);
+    assert.equal(result.usedFree, state.free > 0);
+    assert.equal(result.next.marks, state.marks + result.total);
+    assert.equal(result.next.supply, state.supply - Number(!result.usedFree));
+    assert.equal(result.next.armor, state.armor - result.damage);
+    assert.equal(cues.some(e=>e.type === 'bladeStrike'), result.damage > 0);
+    assert.equal(cues.some(e=>e.type === 'dragonfire'), result.fire);
+    assert.equal(Boolean(ending), result.next.done);
+    if (ending) {
+      assert.equal(ending.marks, result.next.marks);
+      endings.add(ending.victory);
+    }
+    state = result.next;
+    turns++;
+  }
+  assert.throws(()=>player.next());
+}
+assert.equal(endings.size, 2);
+const showcase = new Player(books);
+showcase.open();
+assert.equal(showcase.next().result.freeAward, 1);
+assert.equal(showcase.next().result.usedFree, true);
+assert.equal(showcase.next().result.fire, true);
+console.log({books:books.length, turns, endings:endings.size});

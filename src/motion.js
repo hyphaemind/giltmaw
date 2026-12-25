@@ -12,7 +12,6 @@ const Stage = (() => {
     active?.();
     for (const animation of document.getAnimations()) {
       if (!animation.effect?.target?.closest?.('#grid .film, #grid .reel, #grid .strip-shell')) continue;
-      // The controller waits on finite reel animations, not the canvas clock.
       if (animation.effect.getComputedTiming().endTime !== Infinity) animation.finish();
     }
   }
@@ -23,6 +22,17 @@ const Stage = (() => {
     document.body.classList.toggle('quiet', quiet());
     if (quiet()) settleMotion();
   }
+  let skipAfter = Infinity, skipped = false;
+  function skip() {
+    if (active && performance.now() >= skipAfter) {
+      skipped = true;
+      active();
+    }
+  }
+  $('.cab').addEventListener('click', skip);
+  document.addEventListener('keydown', e => {
+    if (!e.repeat && e.key === 'Escape' && !$('#guide').open) skip();
+  });
   pref.addEventListener('change', sync);
   toggle?.addEventListener('click', () => { if (!pref.matches) { paused = !paused; sync(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) settleMotion(); });
@@ -75,7 +85,6 @@ const Stage = (() => {
     return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top, w: r.width, h: r.height };
   }
   function cheek(b) {
-    // The cheek is in the rig's SVG coordinates, so the mark follows the recoil.
     const matrix = head?.getScreenCTM();
     return matrix && {
       x: matrix.a * 283 + matrix.c * 245 + matrix.e - b.left,
@@ -269,7 +278,7 @@ const Stage = (() => {
   function breath(rows) {
     const crown = grid.querySelector('.cell[data-relic="C"]');
     const colors = ['#16895a', '#22c277', '#61ef84', '#c5fa91', '#fff3aa'];
-    title('GRIMMAW BREATHES', 'Dragonfire');
+    title('JADEFANG BREATHES', 'Dragonfire');
     portrait.classList.add('charge');
     return frame(1930, (p, elapsed, b) => {
       paylines(rows, b, elapsed);
@@ -314,8 +323,32 @@ const Stage = (() => {
     }, () => portrait.classList.remove('charge'));
   }
 
-  async function present(res) {
+  async function finale(ending) {
+    const win = ending.victory;
+    title(win ? 'ARMOR SHATTERED' : 'THE KEEP STANDS', win ? 'Dragon Tamed' : 'Hunt Over');
+    seal.querySelector('b').textContent = `${ending.marks} MARKS`;
+    portrait.classList.add(win ? 'yield' : 'guard');
+    await frame(1450, (p, t, b) => {
+      const point = center(grid, b);
+      const opacity = clamp(p * 6) * clamp((1 - p) * 6);
+      if (win) {
+        const size = Math.min(point.w * .29, point.h * .31);
+        const anchor = { x: point.x, y: point.y + point.h * .26 };
+        rune(anchor, size * (.68 + .32 * ease(clamp(p * 2))), t / 1000, .44 * opacity);
+        for (let i = 0; i < 32; i++) {
+          const a = i * 2.4 + p * .65, radius = size * (.75 + .5 * p + i % 4 * .12);
+          star(anchor.x + radius * Math.cos(a), anchor.y + radius * Math.sin(a), 2 + i % 5,
+            i % 3 ? '#ffcf82' : '#b4ffe0', opacity);
+        }
+      }
+      showTitle(b, opacity);
+    }, () => portrait.classList.remove('yield', 'guard'));
+  }
+
+  async function present(res, cues, ending) {
     if (!ctx || !grid || unavailable()) return;
+    skipAfter = performance.now() + 400;
+    skipped = false;
     const reels = [...grid.querySelectorAll('.reel')];
     const flat = [...grid.querySelectorAll('.cell[data-relic]')];
     const at = (row, col) => reels.length === columns ? reels[col].querySelectorAll('.cell[data-relic]')[row] : flat[row * columns + col];
@@ -326,12 +359,21 @@ const Stage = (() => {
         if (res.damage > 0) for (const cell of cells) if (cell.dataset.relic === 'S') blades.add(cell);
       } else if (res.line > 0 && cells.length >= 3) rows.push(cells);
     }
-    const strikeReady = blades.size > 0 && portrait && head;
-    const fireReady = res.fire && portrait && muzzle;
+    const strikeReady = cues.some(c => c.type === 'bladeStrike') && blades.size > 0 && portrait && head;
+    const fireReady = cues.some(c => c.type === 'dragonfire') && portrait && muzzle;
     if (strikeReady) await strike([...blades], rows);
-    if (unavailable()) return;
+    if (skipped || unavailable()) return;
     if (fireReady) await breath(strikeReady ? [] : rows);
-    else if (!strikeReady && rows.length) await frame(520, (_, elapsed, b) => paylines(rows, b, elapsed));
+    else if (!strikeReady && rows.length) {
+      await frame(740, (p, elapsed, b) => {
+        paylines(rows, b, elapsed);
+        for (const line of rows) for (const [i, cell] of line.entries()) {
+          const at = center(cell, b), u = clamp((p - i * .065) * 1.35);
+          if (u > 0 && u < 1) sparks(at, u, 7);
+        }
+      });
+    }
+    if (ending && !skipped && !unavailable()) await finale(ending);
   }
 
   return { quiet, present };

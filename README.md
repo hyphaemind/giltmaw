@@ -1,4 +1,4 @@
-# Grimmaw
+# [Jadefang](https://hyphaemind.github.io/giltmaw/)
 
 A five-reel, four-row arcade hunt in a medieval keep. Break three scales before you run out of provisions. There are no wagers, purchases or cash value.
 
@@ -8,4 +8,24 @@ Open `index.html` in a browser, even offline. Press the round spin dial to play.
 - **Emeralds** — three on the same board trigger breath, worth eight marks plus four per visible crown.
 - **Rows** — three, four or five matching relics from the left score 6, 12 or 24 marks. An unmatched sword never hits the dragon. Only settled outcomes trigger combat effects.
 
-`python build.py` rebuilds the offline game. `node test.cjs` checks scoring, resource accounting and complete hunts. `node deck-stats.cjs` reports the composition of both decks. Design details are in `games/giltmaw/design/DESIGN_SPEC.md`.
+## Recorded arcade build
+
+The opening hunt uses the same draw order as the gameplay clip. Subsequent hunts advance through 64 precomputed runs. Use `?hunt=18327` to select a specific recording, or `?hunt=0` for the opening. Space spins when the page has focus. Tap the cabinet or press Escape after the first 400 ms to skip a celebration.
+
+Python owns line evaluation, bonuses, state transitions and combat cues. JavaScript plays the SDK event books; it does not roll symbols or score spins. These are recorded arcade outcomes, not live RGS sessions or a real-money release. The [design](games/giltmaw/design/DESIGN_SPEC.md) documents the rules.
+
+### Reproduce
+
+`python build.py` builds the offline HTML from the committed fixtures with the standard library. Run `node test.cjs` for replay consistency or `node deck-stats.cjs` for recorded event counts.
+
+To regenerate the fixtures, use the bootstrapped `hyphaemind/slot-template` Python environment with its installed `studio_math`, `studio_schemas` and pinned Math SDK (`141b4e89065ac4400769709a919259a923430c4d`). From this repo with that environment active:
+
+```sh
+python games/giltmaw/tests/test_math.py
+python games/giltmaw/math/stage_fixtures.py
+python games/giltmaw/math/stage_fixtures.py --check
+python build.py
+node test.cjs
+```
+
+The score-only `game.yaml` uses the template’s board, symbols and paylines with a custom hunt profile instead of stake modes or an optimization target. `game_config.py` binds the template SDK path and builds the paytable. `game_calculations.py` runs SDK Lines, `gamestate.py` handles hunt resources and `game_events.py` records SDK Books. `marks` are not currency; SDK monetary fields remain zero.

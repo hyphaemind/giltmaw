@@ -1,14 +1,15 @@
 (() => {
   const $=id=>document.getElementById(id),reels=[],names={K:'Key',C:'Crown',S:'Sword',O:'Orb',T:'Torch',E:'Emerald'};
   const glyph=k=>`<svg class="glyph" viewBox="0 0 100 100" role="img" aria-label="${names[k]}"><use href="#${k}"/></svg>`;
-  const idle=['KOEST','SCOKT','TOECS','CTSKO'],wait=ms=>new Promise(r=>setTimeout(r,ms));let state,deck,turn=0,busy=false;
+  const idle=['KOEST','SCOKT','TOECS','CTSKO'],wait=ms=>new Promise(r=>setTimeout(r,ms));let state,turn=0,busy=false;
+  const player=new HuntPlayer(library.books,Number(new URLSearchParams(location.search).get('hunt')));
   for(let c=0;c<5;c++){const col=document.createElement('div');col.className='reel';col.style.setProperty('--i',c);for(let row=0;row<4;row++){const cell=document.createElement('div');cell.className='cell';col.append(cell);}reels.push(col);$('grid').append(col);}
   function renderCol(c,b){[...reels[c].children].forEach((cell,r)=>{const k=b[r][c];cell.dataset.relic=k;cell.innerHTML=glyph(k);});}
   function say(a,b=''){$('verdict').textContent=a;$('detail').textContent=b;}
   function update(){const s=state,spin=$('spin'),label=s.done?'New hunt':s.free?'Play free spin':'Spin';spin.setAttribute('aria-label',label);spin.title=label;spin.dataset.state=s.done?'end':s.free?'free':'ready';$('free').hidden=!s.free;$('free').textContent=s.free?'FREE':'';spin.querySelector('svg').style.display=s.free?'none':'';$('resources').textContent=`Armor ${s.armor} / 3 · Provisions ${s.supply} / 8 · Free spins ${s.free} · Marks ${s.marks}`;}
   function clear(){document.querySelectorAll('.cell.hit,.cell.flame').forEach(e=>e.classList.remove('hit','flame'));}
-  function reset(){state=Gilt.start();deck=Gilt.deck();turn=0;clear();reels.forEach((_,c)=>renderCol(c,idle));say('Break the dragon’s armor.','Line up three swords from the left.');update();}
-  async function spin(){if(busy||$('guide').open)return;if(state.done){reset();return;}busy=true;$('spin').disabled=true;$('spin').dataset.state='moving';clear();say(state.free?'Free spin':'','');const board=(state.free?deck.extra:deck.base).pop(),res=Gilt.settle(state,board);
+  function reset(){state=player.open();turn=0;clear();reels.forEach((_,c)=>renderCol(c,idle));say('Break the dragon’s armor.','Line up three swords from the left.');update();}
+  async function spin(){if(busy||$('guide').open)return;if(state.done){reset();return;}busy=true;$('spin').disabled=true;$('spin').dataset.state='moving';clear();say(state.free?'Free spin':'','');const {board,result:res,cues,ending}=player.next();
     await Promise.all(reels.map(async(col,c)=>{
       if(!Stage.quiet()){
         await wait(c*45);
@@ -26,10 +27,11 @@
     }));
     for(const h of res.hits)for(let c=0;c<h.n;c++)reels[c].children[h.row].classList.add('hit');
     if(res.fire)document.querySelectorAll('.cell[data-relic="C"],.cell[data-relic="E"]').forEach(e=>e.classList.add('flame'));
-    state=res.next;turn++;await Stage.present(res);update();
-    const label=state.done?(state.armor?'The dragon holds.':'The dragon yields.'):res.damage?'Scale broken':res.fire?'Emerald breath':res.hits.length?'Relics aligned':'No match';
-    const detail=[res.damage?`${res.damage} scale broken · ${state.armor} left`:'',res.freeAward?'+1 free spin':'',res.fire?`Breath +${res.bonus}`:'',res.total?`+${res.total} marks`:'',state.done?`${state.marks} total · New hunt`:!res.total?'No damage':''].filter(Boolean).join(' · ');
+    state=res.next;turn++;await Stage.present(res,cues,ending);update();
+    const label=state.done?(state.armor?'The dragon holds.':'The dragon yields.'):res.damage?'Blade Strike':res.fire?'Emerald breath':res.hits.length?'Relics aligned':'No match';
+    const detail=[res.damage?`${res.damage} scale broken · ${state.armor} left`:'',res.freeAward?'+1 free spin':'',res.fire?`Breath · ${res.crowns} crowns`:'',res.total?`+${res.total} marks`:'',state.done?`${state.marks} total · New hunt`:!res.total?'No damage':''].filter(Boolean).join(' · ');
     say(label,detail);busy=false;$('spin').disabled=false;
   }
+  document.addEventListener('keydown',event=>{if(event.code==='Space'&&!event.repeat&&!$('guide').open&&event.target===document.body){event.preventDefault();spin();}});
   $('spin').onclick=spin;$('rules').onclick=()=>$('guide').showModal();reset();document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),1200);
 })();

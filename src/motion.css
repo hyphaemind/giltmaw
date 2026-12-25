@@ -114,3 +114,13 @@
   #magic, #seal { display: none; }
   .cab #grid .cell.blade-flight .glyph { opacity: 1; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.quiet) #spin[data-state="moving"] .spin-icon { animation: turn-dial 1.35s cubic-bezier(.33,.04,.18,1) both; }
+  body:not(.quiet) #spin[data-state="free"] { animation: free-dial .84s ease-out both; }
+  .portrait.yield #wyrm-head { animation: bow 1.45s ease-in-out both; }
+  .portrait.guard #wyrm-head { animation: rise 1.45s ease-in-out both; }
+}
+@keyframes turn-dial { to { transform: rotate(540deg); } }
+@keyframes free-dial { 40% { transform: scale(1.08); filter: drop-shadow(0 0 12px #f5c481); } }
+@keyframes bow { 40%,75% { transform: rotate(9deg) translate(-3px,9px); } }
+@keyframes rise { 35%,66% { transform: rotate(-6deg) translate(3px,-4px); } }

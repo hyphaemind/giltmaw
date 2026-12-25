@@ -1,6 +1,5 @@
-require('./engine.js');
-const deck=Gilt.deck(()=>.999999),normal=Gilt.start();
-for(const [mode,boards] of Object.entries(deck)){
- const state=mode==='extra'?{...normal,free:1}:normal,results=boards.map(b=>Gilt.settle(state,b));
- console.log(mode,{boards:boards.length,swordBoards:results.filter(s=>s.damage).length,breathBoards:results.filter(s=>s.fire).length,lineBoards:results.filter(s=>s.line).length});
-}
+const {books} = require('./games/giltmaw/frontend/src/fixtures/books.json');
+const turns = books.flatMap(b => b.events.filter(e => e.type === 'settle'));
+console.table({hunts:books.length, turns:turns.length, strikes:turns.filter(t=>t.damage).length,
+  breaths:turns.filter(t=>t.fire).length, free:turns.filter(t=>t.usedFree).length,
+  victories:books.filter(b=>b.events.at(-1).victory).length});

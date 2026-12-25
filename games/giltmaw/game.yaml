@@ -1,0 +1,30 @@
+schema_version: 1
+id: giltmaw
+title: Jadefang
+working_name: giltmaw
+description: Break the jade dragon’s armor in the moonlit keep.
+status: {release: in_development, legal: LEGAL_REVIEW_PENDING, real_money_approved: false}
+versions: {game: 0.2.0, math: 0.2.0, frontend: 0.2.0}
+board: {reels: 5, rows: 4}
+symbols:
+  - {id: S, name: Sword, kind: high, pays: &marks {3: 6, 4: 12, 5: 24}}
+  - {id: C, name: Crown, kind: high, pays: *marks}
+  - {id: E, name: Emerald, kind: high, pays: *marks}
+  - {id: T, name: Torch, kind: low, pays: *marks}
+  - {id: K, name: Key, kind: low, pays: *marks}
+  - {id: O, name: Orb, kind: low, pays: *marks}
+mechanics:
+  win_type: lines
+  multiplier_strategy: global
+  paylines: [[0,0,0,0,0], [1,1,1,1,1], [2,2,2,2,2], [3,3,3,3,3]]
+math:
+  format: recorded-arcade
+  boards: math/boards.json
+  seed: 18327
+  hunts: 64
+  armor: 3
+  supply: 8
+  free_multiplier: 2
+  breath: {threshold: 3, base: 8, per_crown: 4}
+languages: [en]
+frontend: {app: frontend}
