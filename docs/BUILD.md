@@ -1,24 +1,30 @@
-# Jadefang: build and replay
+# Jadefang | Build and verification
 
-The first hunt is a fixed showcase. Subsequent hunts advance through 64 precomputed runs. Use `?hunt=18327` to select a specific recording, or `?hunt=0` for the opening. Space spins when the page has focus. Tap the cabinet or press Escape after the first 400 ms to skip a celebration.
+## Recorded demo
 
-Python owns line evaluation, bonuses, state transitions and combat cues. JavaScript plays the SDK event books; it does not roll symbols or score spins. These are recorded arcade outcomes, not live RGS sessions or a real-money release. The [design](../games/giltmaw/design/DESIGN_SPEC.md) documents the rules.
-
-### Reproduce
-
-`python build.py` builds the offline HTML from the committed fixtures with the standard library. Run `node test.cjs` for replay consistency or `node deck-stats.cjs` for recorded event counts.
-
-To regenerate the fixtures, use the bootstrapped `hyphaemind/slot-template` Python environment with its installed `studio_math`, `studio_schemas` and pinned Math SDK (`141b4e89065ac4400769709a919259a923430c4d`). From this repo with that environment active:
+Open `index.html` directly. No account or server is used. The demo selects a recording uniformly with replacement from the first 4,096 exported rounds. `?hunt=1` starts with a miss, `?hunt=36` returns less than the cost, `?hunt=26` starts a hunt without a vault, and `?hunt=56` opens the vault. The selection applies to the first round only. The browser never evaluates lines or changes the recorded outcome.
 
 ```sh
-python games/giltmaw/tests/test_math.py
-python games/giltmaw/math/stage_fixtures.py
-python games/giltmaw/math/stage_fixtures.py --check
-python games/giltmaw/math/audit.py
 python build.py
 node test.cjs
+node deck-stats.cjs
 ```
 
-The score-only `game.yaml` uses the template’s board, symbols and paylines with a custom hunt profile instead of stake modes or an optimization target. `game_config.py` binds the template SDK path and builds the paytable. `game_calculations.py` runs SDK Lines, `gamestate.py` handles hunt resources and `game_events.py` records SDK Books. The session ledger credits one virtual gold per recorded `marks` unit. SDK monetary fields remain zero.
+With `playwright-core` available and `EDGE` set to a Chromium executable, run `node test-browser.cjs` from the root. Pass the deployed URL as an argument to check that build. Tests cover one debit, a free sequence, net losses, help, reduced motion, skipping and the next round.
 
-Optional browser QA: with `playwright-core` resolvable and `EDGE` set to your browser executable, run `node test-browser.cjs` from the project root. Pass a deployed URL as the first argument to test that build.
+## Python package
+
+Use the bootstrapped `hyphaemind/slot-template` environment (`studio_math`, `studio_schemas`, Python 3.12.10, `zstandard` 0.23.0) with Math SDK `141b4e89065ac4400769709a919259a923430c4d`. Run from the repository root. The output directory must not exist.
+
+```sh
+python -m unittest discover -s games/giltmaw/tests
+python games/giltmaw/math/stage_fixtures.py --check
+python games/giltmaw/math/stage_fixtures.py --package ../jadefang-0.5.0
+python games/giltmaw/math/verify.py ../jadefang-0.5.0
+```
+
+`stage_fixtures.py` without options regenerates the demo fixtures. Rebuild `index.html` after updating them. Keep the full package outside the public demo. Its only files are `index.json`, `books_base.jsonl.zst` and `lookUpTable_base_0.csv`.
+
+`audit.py DIRECTORY` independently reconstructs every settlement and cue. `verify.py DIRECTORY` adds an analytical calculation and SDK checks for ordered book/CSV parity, statistics, submission limits and risk thresholds. Run without `-O`. Compare the results and file hashes against [the measured candidate](math-0.5.0.json). No remote submission is performed.
+
+See [rules and scope](../games/giltmaw/design/DESIGN_SPEC.md).

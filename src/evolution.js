@@ -501,7 +501,7 @@ const Evolution = (() => {
     sweepTitle = document.createElement('div');
     sweepTitle.className = 'evo-sweep-title';
     const small = document.createElement('small');
-    small.textContent = 'FINAL FREE SPIN';
+    small.textContent = '+1 FREE SPIN';
     const strong = document.createElement('strong');
     strong.textContent = 'Ember Vault';
     sweepTitle.append(small, strong);

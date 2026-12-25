@@ -2,7 +2,7 @@
   const $=id=>document.getElementById(id),reels=[],names={K:'Key',C:'Crown',S:'Sword',O:'Orb',T:'Torch',E:'Emerald'};
   const glyph=k=>`<i class="glyph ${k}" role="img" aria-label="${names[k]}"></i>`;
   const main=document.querySelector('main'), guide=$('guide'), dial=$('spin');
-  const gold=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const gold=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   let started=false;
   for(let i=0;i<25;i++){
     const spark=document.createElement('i');
@@ -10,43 +10,45 @@
     $('sparks').append(spark);
   }
   const idle=['KOEST','SCOKT','TOECS','CTSKO'],wait=ms=>new Promise(r=>setTimeout(r,ms));let state,turn=0,busy=false;
-  const player=new HuntPlayer(library.books,Number(new URLSearchParams(location.search).get('hunt')));
+  const player=new HuntPlayer(library.books);
+  const replay=Number(new URLSearchParams(location.search).get('hunt'));
+  const first=library.books.find(b=>b.id===replay)?.id;
   for(let c=0;c<5;c++){const col=document.createElement('div');col.className='reel';col.style.setProperty('--i',c);for(let row=0;row<4;row++){const cell=document.createElement('div');cell.className='cell';col.append(cell);}reels.push(col);$('grid').append(col);}
   function renderCol(c,b){[...reels[c].children].forEach((cell,r)=>{const k=b[r][c];cell.dataset.relic=k;cell.innerHTML=glyph(k);});}
   function say(a,b=''){$('verdict').textContent=a;$('detail').textContent=b;}
   function showSpins(){
-    const base=state.armor?state.supply:0;
-    $('spins').textContent=base&&state.free?`${base} +${state.free}`:base+state.free;
+    $('spins').textContent=state.free;
   }
-  function update(win=0){
-    const label=state.done?'New hunt':state.free?'Free spin':'Spin';
+  function update(){
+    const label=state.free?'Free spin':'Spin';
     dial.setAttribute('aria-label',label);
     dial.title=label;
-    dial.dataset.state=state.done?'end':state.free?'free':'ready';
+    dial.dataset.state=state.free?'free':'ready';
     dial.firstElementChild.textContent=label;
     $('balance').textContent=gold(player.gold);
-    $('cost').textContent=state.done?'–':state.free?'Free':gold(1);
-    $('win').textContent=gold(win);
+    $('cost').textContent=state.free?'Free':gold(100);
+    $('win').textContent=gold(state.marks);
     showSpins();
     $('rules').disabled=busy;
-    dial.disabled=busy;
+    dial.disabled=busy||(!state.free&&player.gold<100);
+    if(!busy&&dial.disabled)say('Demo over','Reload to reset virtual gold.');
   }
   function clear(){document.querySelectorAll('.cell.hit,.cell.flame').forEach(e=>e.classList.remove('hit','flame'));}
-  function reset(){
-    state=player.open();Evolution.setVault(false);Evolution.setArmor(state.armor);
-    turn=0;clear();reels.forEach((_,c)=>renderCol(c,idle));
-    say('Break 3 scales','Match swords from the left.');update();
+  function reset(id){
+    state=player.open(id);Evolution.setVault(false);Evolution.setArmor(state.armor);
+    turn=0;clear();
   }
   async function spin(){
     if(!started||busy||guide.open||main.hidden)return;
-    if(state.done){reset();return;}
+    if(dial.disabled)return;
+    if(state.done)reset();
     busy=dial.disabled=$('rules').disabled=true;
     dial.dataset.state='moving';
     clear();
     say(state.free?(state.armor?'Free spin':'Ember Vault'):'Hunting…',state.free?'Double line wins':'');
     const {board,result:res,cues,ending,receipt}=player.next();
     $('balance').textContent=gold(receipt.balance-receipt.win);
-    $('win').textContent=gold(0);
+    $('win').textContent=gold(state.marks);
     await Promise.all(reels.map(async(col,c)=>{
       if(!Stage.quiet()){
         await wait(c*45);
@@ -67,18 +69,23 @@
     state=res.next;
     turn++;
     $('balance').textContent=gold(receipt.balance);
-    $('win').textContent=gold(receipt.win);
+    $('win').textContent=gold(state.marks);
     showSpins();
     try {
       await Stage.present(res,cues,ending);
     } finally {
       const entering=cues.some(e=>e.type==='vaultEnter');
-      const power=[res.chest?'Chest':'',res.orb>1?'Orb ×2':'',res.ignite?'Crownfire':''].filter(Boolean).join(' + ');
-      const label=state.done?(state.armor?'The dragon holds':'The dragon yields'):entering?'Ember Vault':res.damage?'Blade Strike':res.fire?'Dragonfire':power||(res.hits.length?'Relics aligned':'No match');
-      const detail=state.done?`${state.marks} gold won this hunt`:entering?'Final free spin · +12 gold':res.damage?`${state.armor} ${state.armor===1?'scale':'scales'} left · Free spin`:res.fire?`${res.crowns} crowns · +${res.bonus} gold`:res.total?`+${res.total} gold`:'No damage';
+      const power=res.chest?'Chest':res.orb>1?'Orb ×2':res.ignite?'Crownfire':'';
+      const label=ending&&res.usedFree?(ending.victory?'The dragon yields':'The dragon holds'):
+        entering?'Ember Vault':res.freeAward?'7 free spins':res.damage?'Blade Strike':
+        res.fire?'Dragonfire':power||(res.hits.length?'Relics aligned':'No match');
+      const net=state.marks-100;
+      const detail=state.done?`Round net: ${net>0?'+':''}${gold(net)}`:
+        entering?'+1 spin · +12 on last spin':state.armor?`${state.armor} ${state.armor===1?'scale':'scales'} left · +${gold(res.total)}`:
+        `Vault · +${gold(res.total)}`;
       say(label,detail);
       busy=false;
-      update(receipt.win);
+      update();
     }
   }
   function showGuide(){
@@ -94,7 +101,9 @@
     main.hidden=false;
     document.body.classList.remove('opening');
     if(!started){
-      started=true;reset();
+      started=true;reset(first);
+      reels.forEach((_,c)=>renderCol(c,idle));
+      say(first?`Replay #${first}`:'Dragon hunt','Sword line: 7 free spins');update();
       document.body.classList.add('boot');
       setTimeout(()=>document.body.classList.remove('boot'),1200);
     }

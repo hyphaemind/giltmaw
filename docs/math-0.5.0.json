@@ -1,0 +1,72 @@
+{
+  "model": {
+    "rtp": 0.9634267969453396,
+    "base": 0.5084504845572784,
+    "feature": 0.45497631238806124,
+    "trigger": 0.027155013251475957,
+    "vault": 0.008517295850939544
+  },
+  "artifact": {
+    "counts": {
+      "hunts": 1000000,
+      "total_weight": 1000000,
+      "spins": 1196884,
+      "scoring_spins": 266181,
+      "gt_zero": 205030,
+      "gt_cost": 192236,
+      "hunt_triggers": 26903,
+      "vault_entries": 8563,
+      "at_max": 1,
+      "cues": {
+        "orb": 14208,
+        "dragonfire": 89823,
+        "ignite": 33765,
+        "chest": 25831,
+        "bladeStrike": 54531,
+        "vaultEnter": 8563,
+        "vaultGift": 8563
+      }
+    },
+    "totals": {
+      "cost_hundredths": 100,
+      "wagered_hundredths": 100000000,
+      "payout_hundredths": 96125490,
+      "base_hundredths": 50702770,
+      "free_hundredths": 45422720
+    },
+    "rtp": 0.9612549,
+    "gt_zero_frequency": 0.20503,
+    "gt_cost_frequency": 0.192236,
+    "hunt_frequency": 0.026903,
+    "vault_frequency": 0.008563,
+    "std": 4.957324722296733,
+    "ci_95": [
+      0.9515385435442985,
+      0.9709712564557016
+    ],
+    "max": {
+      "hundredths": 17310,
+      "multiplier": 173.1,
+      "count": 1
+    },
+    "weighted_breakdown": {
+      "base_hundredths": 50702770,
+      "free_hundredths": 45422720,
+      "base_rtp": 0.5070277,
+      "free_rtp": 0.4542272,
+      "base_share": 0.5274643593494296,
+      "free_share": 0.4725356406505704
+    },
+    "hashes": {
+      "index.json": "4c75aaebdc344d26a01c3d012196a2c6301ef21026bab0dd4eb79bb41c80b54d",
+      "books_base.jsonl.zst": "f9ef0f70b0a8a2e0f28b3374df3550951416c6afecb3fb672850931b6517fa84",
+      "lookUpTable_base_0.csv": "8d39bcb32fd108b68316859498f63a970cecbd80b0fd1bd75580e5bdb6ec64dd"
+    }
+  },
+  "sdk": {
+    "events": 4629052,
+    "population_std": 4.957322243633748,
+    "submission_issues": [],
+    "risk_failures": {}
+  }
+}

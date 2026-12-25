@@ -7,31 +7,31 @@
 <dialog id="guide" aria-label="How to play Jadefang">
   <div class="intro">
     <h1 tabindex="-1" autofocus class="brand" aria-label="Jadefang"></h1>
-    <p class="quest">Break 3 scales in 8 spins. <span>1 gold per spin.</span></p>
+    <p class="quest">Break 3 scales. <span>1 gold per round.</span></p>
     <div class="lessons">
       <article class="steel">
         <div class="scene" aria-hidden="true"><i class="S"></i><i class="S"></i><i class="S"></i></div>
         <div><h2>Blade Strike</h2>
-        <p>3+ swords from the left break a scale. Tap <b>Free Spin</b> for double line wins.</p>
-        <p>Break all 3 for the <b>Ember Vault</b>: +12 gold on your final free spin.</p></div>
+        <p>A sword line breaks 1 scale per spin. The first triggers <b>7 free spins</b> with ×2 lines.</p>
+        <p>Third scale: <b>Ember Vault</b>. Add one spin and +12 on the last spin.</p></div>
       </article>
       <article class="spells">
         <div class="scene" aria-hidden="true"><i class="K"></i><i class="O"></i><i class="T"></i></div>
         <div><h2>Relic Lines</h2>
-        <p>Match identical symbols from the left on each row.</p>
-        <p class="pay"><b>3 → 6</b><b>4 → 12</b><b>5 → 24</b></p>
-        <p>Keys <b>+12</b>. Orbs <b>×2</b> line wins. Torches <b>+4</b> per column with a crown.</p>
-        <small>Once per power per spin. Only lines multiply.</small></div>
+        <p>Match 3+ from the left in a row.</p>
+        <p class="pay"><b>3 → 1.20</b><b>4 → 3.50</b><b>5 → 20</b></p>
+        <p>Keys <b>+1</b>. Orbs <b>×2</b> lines. Torches <b>+0.20</b> per crown column.</p>
+        <small>Once per spin. Only lines multiply.</small></div>
       </article>
       <article class="fire">
         <div class="scene" aria-hidden="true"><i class="E"></i><i class="E"></i><i class="E"></i></div>
         <div><h2>Dragonfire</h2>
-        <p>Land <b>3 emeralds</b> anywhere in one spin to unleash Jadefang’s breath.</p>
-        <p>Collect <b>8 gold</b> plus <b>4</b> for every <i class="C inline-icon" aria-hidden="true"></i> crown on the board.</p></div>
+        <p>Land <b>3+ emeralds</b> anywhere in one spin.</p>
+        <p>Collect <b>0.50</b> plus <b>0.20</b> for every <i class="C inline-icon" aria-hidden="true"></i> crown on the board.</p></div>
       </article>
     </div>
     <button id="enter" class="gold">Enter the lair</button>
-    <small class="note">Recorded hunts · Virtual gold only · No cash value</small>
+    <small class="note">Recorded demo · Virtual gold only</small>
   </div>
 </dialog>
 <main hidden>
@@ -44,9 +44,9 @@
   <div class="dock">
     <button id="rules" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/></svg></button>
     <div class="value"><small>Gold</small><b id="balance"></b></div>
-    <div class="value"><small>Spin cost</small><b id="cost"></b></div>
-    <div class="value"><small>Win</small><b id="win"></b></div>
-    <div class="value"><small>Spins</small><b id="spins"></b></div>
+    <div class="value"><small>Play</small><b id="cost"></b></div>
+    <div class="value"><small title="Round win">Win</small><b aria-label="Round win" id="win"></b></div>
+    <div class="value"><small>Free</small><b id="spins"></b></div>
     <button id="spin" class="gold" aria-label="Spin"><span>Spin</span></button>
   </div>
 </main>

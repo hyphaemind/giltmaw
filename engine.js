@@ -1,25 +1,28 @@
 class HuntPlayer {
-  constructor(books, id = 0) {
+  constructor(books) {
     this.books = books;
-    this.gold = 1000;
-    this.index = Math.max(0, books.findIndex(b => b.id === id));
+    this.gold = 100000;
   }
-  open() {
-    const book = this.books[this.index];
+  open(id) {
+    if (this.events && this.events[this.cursor]?.type !== 'huntEnd') throw Error('Round still active');
+    const book = id == null ? this.books[Math.floor(Math.random()*this.books.length)] : this.books.find(b=>b.id===id);
+    if (!book) throw Error('Unknown recording');
     this.events = book.events;
     this.cursor = 1;
-    this.index = this.index + 1 === this.books.length ? 1 : this.index + 1;
     return this.events[0].state;
   }
   next() {
-    const reveal = this.events[this.cursor];
+    const reveal = this.events?.[this.cursor];
     if (reveal?.type !== 'reveal') throw Error('No spin available');
-    this.cursor++;
+    const cost = reveal.usedFree ? 0 : 100;
+    if (this.gold < cost) throw Error('Not enough gold');
+    let i = this.cursor + 1;
     const cues = [];
-    while (this.events[this.cursor].type !== 'settle') cues.push(this.events[this.cursor++]);
-    const result = this.events[this.cursor++];
-    const ending = this.events[this.cursor]?.type === 'huntEnd' ? this.events[this.cursor] : null;
-    const cost = result.usedFree ? 0 : 1;
+    while (this.events[i] && this.events[i].type !== 'settle') cues.push(this.events[i++]);
+    const result = this.events[i++];
+    if (!result || result.usedFree !== reveal.usedFree || !Number.isSafeInteger(result.total) || result.total < 0) throw Error('Invalid settlement');
+    const ending = this.events[i]?.type === 'huntEnd' ? this.events[i] : null;
+    this.cursor = i;
     this.gold += result.total - cost;
     return { board: reveal.board, result, cues, ending,
       receipt: {cost, win: result.total, balance: this.gold} };

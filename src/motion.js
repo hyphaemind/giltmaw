@@ -322,7 +322,7 @@ const Stage = (() => {
   async function finale(ending) {
     const win = ending.victory;
     title(win ? 'ARMOR SHATTERED' : 'THE KEEP STANDS', win ? 'Dragon Tamed' : 'Hunt Over');
-    seal.querySelector('b').textContent = `${ending.marks} GOLD`;
+    seal.querySelector('b').textContent = `${(ending.marks/100).toFixed(2)} GOLD`;
     portrait.classList.add(win ? 'yield' : 'guard');
     await frame(1450, (p, t, b) => {
       const point = center(grid, b);
@@ -367,8 +367,8 @@ const Stage = (() => {
     const rows = [], blades = new Set();
     for (const { row, n, symbol } of res.hits) {
       const cells = Array.from({ length: Math.min(columns, n) }, (_, col) => at(row, col)).filter(Boolean);
-      if (symbol === 'S') {
-        if (res.damage > 0) for (const cell of cells) if (cell.dataset.relic === 'S') blades.add(cell);
+      if (symbol === 'S' && res.damage > 0) {
+        for (const cell of cells) if (cell.dataset.relic === 'S') blades.add(cell);
       } else if (res.line > 0 && cells.length >= 3) rows.push(cells);
     }
     const strikeReady = cues.some(c => c.type === 'bladeStrike') && blades.size > 0 && portrait && head;
@@ -398,7 +398,7 @@ const Stage = (() => {
         if (p >= .5) enter();
       }, () => Evolution.sweep(1));
     }
-    if (ending && !skipped && !unavailable()) await finale(ending);
+    if (ending && res.usedFree && !skipped && !unavailable()) await finale(ending);
   }
 
   return { quiet, present };

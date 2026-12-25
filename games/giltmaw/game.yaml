@@ -4,10 +4,10 @@ title: Jadefang
 working_name: giltmaw
 description: Break three scales in the dragon’s lair and collect virtual gold.
 status: {release: in_development, legal: LEGAL_REVIEW_PENDING, real_money_approved: false}
-versions: {game: 0.4.0, math: 0.3.0, frontend: 0.4.0}
+versions: {game: 0.5.0, math: 0.5.0, frontend: 0.5.0}
 board: {reels: 5, rows: 4}
 symbols:
-  - {id: S, name: Sword, kind: high, pays: &marks {3: 6, 4: 12, 5: 24}}
+  - {id: S, name: Sword, kind: high, pays: &marks {3: 120, 4: 350, 5: 2000}}
   - {id: C, name: Crown, kind: high, pays: *marks}
   - {id: E, name: Emerald, kind: high, pays: *marks}
   - {id: T, name: Torch, kind: low, pays: *marks}
@@ -18,14 +18,22 @@ mechanics:
   multiplier_strategy: global
   paylines: [[0,0,0,0,0], [1,1,1,1,1], [2,2,2,2,2], [3,3,3,3,3]]
 math:
-  format: recorded-arcade
-  boards: math/boards.json
+  format: independent-rounds
+  unit: 100
+  mode: base
+  cost: 1
+  target_rtp: 0.9635
+  tolerance: 0.0035
+  rounds: 1000000
+  weights:
+    base: {S: 19, C: 23, E: 5, T: 20, K: 18, O: 15}
+    free: {S: 35, C: 20, E: 5, T: 15, K: 15, O: 10}
   seed: 18327
-  hunts: 64
+  demo_rounds: 4096
   armor: 3
-  supply: 8
+  hunt_spins: 7
   free_multiplier: 2
-  powers: {chest: 12, orb: 2, ignite_column: 4, vault: 12}
-  breath: {threshold: 3, base: 8, per_crown: 4}
+  powers: {chest: 100, orb: 2, ignite_column: 20, vault: 1200}
+  breath: {threshold: 3, base: 50, per_crown: 20}
 languages: [en]
 frontend: {app: frontend}

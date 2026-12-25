@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,4 +14,8 @@ config = SimpleNamespace(
 )
 config.paytable = build_paytable(config, spec)
 rules = spec.math
-boards = json.loads((GAME / rules['boards']).read_text())
+pools = {}
+for mode, weights in rules['weights'].items():
+    if set(weights) != set(row['id'] for row in spec.symbols) or any(type(n) is not int or n <= 0 for n in weights.values()):
+        raise ValueError(f'Invalid {mode} symbol weights')
+    pools[mode] = ''.join(k * n for k, n in weights.items())
