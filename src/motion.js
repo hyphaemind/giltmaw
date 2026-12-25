@@ -2,10 +2,10 @@ const Stage = (() => {
   const $ = selector => document.querySelector(selector);
   const field = $('#magic'), ctx = field?.getContext('2d'), seal = $('#seal');
   const grid = $('#grid'), portrait = $('.portrait'), head = $('#wyrm-head');
-  const muzzle = $('#muzzle'), toggle = $('#motion');
+  const muzzle = $('#muzzle');
   const pref = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false, active = null;
-  const quiet = () => paused || pref.matches;
+  let active = null;
+  const quiet = () => pref.matches;
   const unavailable = () => quiet() || document.hidden;
 
   function settleMotion() {
@@ -16,9 +16,6 @@ const Stage = (() => {
     }
   }
   function sync() {
-    const label = pref.matches ? 'Reduced motion is on' : paused ? 'Resume motion' : 'Pause motion';
-    toggle?.setAttribute('aria-label', label);
-    toggle?.setAttribute('title', label);
     document.body.classList.toggle('quiet', quiet());
     if (quiet()) settleMotion();
   }
@@ -34,7 +31,6 @@ const Stage = (() => {
     if (!e.repeat && e.key === 'Escape' && !$('#guide').open) skip();
   });
   pref.addEventListener('change', sync);
-  toggle?.addEventListener('click', () => { if (!pref.matches) { paused = !paused; sync(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) settleMotion(); });
   sync();
 
@@ -170,7 +166,6 @@ const Stage = (() => {
     }
     ctx.stroke();
 
-    // The point leads the trail and arrives exactly on the cheek.
     ctx.translate(tip.x, tip.y);
     ctx.rotate(angle);
     ctx.scale(length, length);
@@ -327,7 +322,7 @@ const Stage = (() => {
   async function finale(ending) {
     const win = ending.victory;
     title(win ? 'ARMOR SHATTERED' : 'THE KEEP STANDS', win ? 'Dragon Tamed' : 'Hunt Over');
-    seal.querySelector('b').textContent = `${ending.marks} MARKS`;
+    seal.querySelector('b').textContent = `${ending.marks} GOLD`;
     portrait.classList.add(win ? 'yield' : 'guard');
     await frame(1450, (p, t, b) => {
       const point = center(grid, b);

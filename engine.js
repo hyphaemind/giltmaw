@@ -1,6 +1,7 @@
 class HuntPlayer {
   constructor(books, id = 0) {
     this.books = books;
+    this.gold = 1000;
     this.index = Math.max(0, books.findIndex(b => b.id === id));
   }
   open() {
@@ -11,13 +12,17 @@ class HuntPlayer {
     return this.events[0].state;
   }
   next() {
-    const reveal = this.events[this.cursor++];
+    const reveal = this.events[this.cursor];
     if (reveal?.type !== 'reveal') throw Error('No spin available');
+    this.cursor++;
     const cues = [];
     while (this.events[this.cursor].type !== 'settle') cues.push(this.events[this.cursor++]);
     const result = this.events[this.cursor++];
     const ending = this.events[this.cursor]?.type === 'huntEnd' ? this.events[this.cursor] : null;
-    return { board: reveal.board, result, cues, ending };
+    const cost = result.usedFree ? 0 : 1;
+    this.gold += result.total - cost;
+    return { board: reveal.board, result, cues, ending,
+      receipt: {cost, win: result.total, balance: this.gold} };
   }
 }
 if (typeof module !== 'undefined') module.exports = HuntPlayer;

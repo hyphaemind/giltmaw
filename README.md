@@ -1,14 +1,16 @@
-# [Jadefang](https://hyphaemind.github.io/giltmaw/)
+# [Jadefang](https://hyphaemind.github.io/jadefang/)
 
-A five-reel, four-row arcade hunt in a medieval keep. Break three scales before you run out of provisions. There are no wagers, purchases or cash value.
+Break three armor scales in eight spins. An animated emerald dragon guards five reels, four rows and the Ember Vault.
 
-Open `index.html` in a browser, even offline. Press the round spin dial to play. The book button opens rules and current resources; the motion button pauses animation. All art and scripts are embedded in the standalone build.
+Open `index.html` online or offline. **Enter the lair** opens the board without spending a spin. Use **Spin** or Space to play one turn. Select the book to review the same three illustrated rules without advancing the hunt. Animations run by default and respect the system motion preference.
 
-- **Swords** — three or more from the left on a row crack a scale and grant a free spin. Play it with the same dial; it costs no provision and doubles line marks.
-- **Emeralds** — three on the same board trigger breath, worth eight marks plus four per visible crown.
-- **Keys, orbs and torches** — a key line opens a 12-mark chest. An orb line doubles all line marks once, stacking with free spins. A torch line ignites each column with a crown for four marks per column, not per crown.
-- **Ember Vault** — the third broken plate reveals the vault. Press the dial for a last free spin with 12 additional marks. Damage remains visible until the next hunt.
-- **Rows** — three, four or five matching relics from the left score 6, 12 or 24 marks. An unmatched sword never hits the dragon. Only settled outcomes trigger combat effects.
+Each page session starts with 1,000 virtual gold. Standard spins cost 1 gold; free spins cost nothing. Win shows the gross award on the last spin. Gold updates with each turn and carries into the next hunt until you reload. No purchases, deposits, withdrawals or cash value.
+
+- **Swords**: three or more from the left on a row crack a scale and grant a free spin. Press **Free Spin**; it costs no gold and doubles line wins.
+- **Emeralds**: three on the same board trigger breath, worth eight gold plus four per visible crown.
+- **Keys, orbs and torches**: a key line opens a 12-gold chest. An orb line doubles all line wins once, stacking with free spins. A torch line ignites each column with a crown for four gold per column, not per crown.
+- **Ember Vault**: the third broken plate reveals the vault. Press Free Spin for a last free spin with 12 additional gold. Damage remains visible until the next hunt.
+- **Rows**: three, four or five matching relics from the left score 6, 12 or 24 gold. An unmatched sword never hits the dragon. Only settled outcomes trigger combat effects.
 
 ## Recorded arcade build
 
@@ -31,4 +33,6 @@ python build.py
 node test.cjs
 ```
 
-The score-only `game.yaml` uses the template’s board, symbols and paylines with a custom hunt profile instead of stake modes or an optimization target. `game_config.py` binds the template SDK path and builds the paytable. `game_calculations.py` runs SDK Lines, `gamestate.py` handles hunt resources and `game_events.py` records SDK Books. `marks` are not currency; SDK monetary fields remain zero.
+The score-only `game.yaml` uses the template’s board, symbols and paylines with a custom hunt profile instead of stake modes or an optimization target. `game_config.py` binds the template SDK path and builds the paytable. `game_calculations.py` runs SDK Lines, `gamestate.py` handles hunt resources and `game_events.py` records SDK Books. The session ledger credits one virtual gold per recorded `marks` unit. SDK monetary fields remain zero.
+
+Optional browser QA: with `playwright-core` resolvable and `EDGE` set to your browser executable, run `node test-browser.cjs` from the project root. Pass a deployed URL as the first argument to test that build.

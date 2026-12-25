@@ -154,34 +154,6 @@ main {
   will-change: transform, opacity;
 }
 
-body.vault .mast h1 {
-  filter: drop-shadow(0 2px 0 #742810) drop-shadow(0 5px 0 #180705) drop-shadow(0 8px 20px #ff631888);
-}
-
-body.vault .cab {
-  border-color: #e4a149;
-  background:
-    repeating-linear-gradient(109deg, #ffb96914 0 1px, transparent 1px 4px),
-    linear-gradient(145deg, #522519, #1b0b0c 28%, #472116 78%, #29100c);
-  box-shadow:
-    0 0 0 2px #1a0b08,
-    0 0 0 3px #a86429,
-    0 24px 70px #1f0602f0,
-    0 0 46px #ff5c1a40,
-    inset 0 0 0 1px #522314,
-    inset 0 0 0 3px #6b3117;
-}
-
-body.vault .portrait {
-  border-color: #e59f47;
-  background: radial-gradient(ellipse at 50% 42%, #592014, #1c0b0d 78%);
-  box-shadow: 0 0 0 1px #1d0907, 0 0 0 2px #91471d, inset 0 0 28px #ff621c55;
-}
-
-body.vault .portrait .plate {
-  background: radial-gradient(ellipse at 50% 55%, #3a140f, #18080a 80%);
-}
-
 body.vault .machine {
   border-color: #d9913c;
   background:
@@ -411,5 +383,3 @@ body.vault #spin {
     background-size: 10px 10px;
   }
 }
-body.vault #spin[data-state="free"]::before { background: radial-gradient(circle at 48% 28%, #fe9d3c, #a53112 54%, #471123); }
-#spin[data-state="free"] #free { font-size: clamp(.86rem, calc(var(--dial) * .24), 1.2rem); }

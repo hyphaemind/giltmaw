@@ -2,9 +2,9 @@ schema_version: 1
 id: giltmaw
 title: Jadefang
 working_name: giltmaw
-description: Break the jade dragon’s armor in the moonlit keep.
+description: Break three scales in the dragon’s lair and collect virtual gold.
 status: {release: in_development, legal: LEGAL_REVIEW_PENDING, real_money_approved: false}
-versions: {game: 0.3.0, math: 0.3.0, frontend: 0.3.0}
+versions: {game: 0.4.0, math: 0.3.0, frontend: 0.4.0}
 board: {reels: 5, rows: 4}
 symbols:
   - {id: S, name: Sword, kind: high, pays: &marks {3: 6, 4: 12, 5: 24}}
