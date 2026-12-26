@@ -4,15 +4,15 @@ title: Jadefang
 working_name: giltmaw
 description: Break three scales in the dragon’s lair and collect virtual gold.
 status: {release: in_development, legal: LEGAL_REVIEW_PENDING, real_money_approved: false}
-versions: {game: 0.5.0, math: 0.5.0, frontend: 0.5.0}
+versions: {game: 0.6.0, math: 0.6.0, frontend: 0.6.0}
 board: {reels: 5, rows: 4}
 symbols:
-  - {id: S, name: Sword, kind: high, pays: &marks {3: 120, 4: 350, 5: 2000}}
-  - {id: C, name: Crown, kind: high, pays: *marks}
-  - {id: E, name: Emerald, kind: high, pays: *marks}
-  - {id: T, name: Torch, kind: low, pays: *marks}
-  - {id: K, name: Key, kind: low, pays: *marks}
-  - {id: O, name: Orb, kind: low, pays: *marks}
+  - {id: S, name: Sword, kind: high, pays: {3: 100, 4: 420, 5: 2500}}
+  - {id: C, name: Crown, kind: high, pays: {3: 90, 4: 350, 5: 2400}}
+  - {id: E, name: Emerald, kind: high, pays: {3: 80, 4: 280, 5: 1600}}
+  - {id: T, name: Torch, kind: low, pays: {3: 70, 4: 230, 5: 1000}}
+  - {id: K, name: Key, kind: low, pays: {3: 60, 4: 170, 5: 700}}
+  - {id: O, name: Orb, kind: low, pays: {3: 50, 4: 140, 5: 500}}
 mechanics:
   win_type: lines
   multiplier_strategy: global
@@ -26,14 +26,21 @@ math:
   tolerance: 0.0035
   rounds: 1000000
   weights:
-    base: {S: 19, C: 23, E: 5, T: 20, K: 18, O: 15}
-    free: {S: 35, C: 20, E: 5, T: 15, K: 15, O: 10}
+    base: {S: 181, C: 237, E: 65, T: 190, K: 170, O: 157}
+    free: {S: 310, C: 200, E: 185, T: 85, K: 120, O: 100}
   seed: 18327
   demo_rounds: 4096
   armor: 3
   hunt_spins: 7
-  free_multiplier: 2
-  powers: {chest: 100, orb: 2, ignite_column: 20, vault: 1200}
+  multipliers: [1, 2, 3, 5]
+  vault:
+    - {marks: 600, weight: 7000}
+    - {marks: 1500, weight: 2200}
+    - {marks: 4000, weight: 700}
+    - {marks: 12000, weight: 85}
+    - {marks: 110000, weight: 15}
+  calibration_weight: 1000000
+  powers: {chest: 100, orb: 2, ignite_column: 20}
   breath: {threshold: 3, base: 50, per_crown: 20}
 languages: [en]
 frontend: {app: frontend}

@@ -1,0 +1,55 @@
+name: Verify Jadefang
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MATH_SDK_DIR: ${{ github.workspace }}/public-sdk
+      EDGE: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the pinned public SDK
+        run: |
+          git init "$MATH_SDK_DIR"
+          git -C "$MATH_SDK_DIR" fetch --depth=1 https://github.com/engineio/math-sdk.git 141b4e89065ac4400769709a919259a923430c4d
+          git -C "$MATH_SDK_DIR" checkout --detach FETCH_HEAD
+          python -m pip install -r requirements-math.txt
+          npm ci --ignore-scripts
+      - name: Reconcile the recordings and build both clients
+        run: |
+          python -m unittest discover -s games/giltmaw/tests
+          python games/giltmaw/math/stage_fixtures.py --check
+          npm test
+          cp index.html "$RUNNER_TEMP/recorded.html"
+          python build.py
+          node test-browser.cjs "file://$RUNNER_TEMP/recorded.html"
+          npm run test:browser
+      - name: Recreate the full package and check against the release report
+        run: |
+          python games/giltmaw/math/stage_fixtures.py --package "$RUNNER_TEMP/books"
+          python games/giltmaw/math/verify.py "$RUNNER_TEMP/books" > "$RUNNER_TEMP/verification.json"
+          python - "$RUNNER_TEMP/verification.json" <<'PY'
+          from pathlib import Path
+          import sys, json, math
+          result = json.loads(Path(sys.argv[1]).read_bytes())
+          expected = json.loads(Path('docs/math-0.6.0.json').read_bytes())
+          assert result['artifact']['hashes'] == expected['artifact']['hashes']
+          assert result['artifact']['counts'] == expected['artifact']['counts']
+          assert result['sdk']['events'] == expected['sdk']['events']
+          assert math.isclose(result['artifact']['rtp'], expected['artifact']['rtp'], abs_tol=1e-12)
+          PY

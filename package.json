@@ -1,0 +1,13 @@
+{
+  "name": "jadefang",
+  "version": "0.6.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.cjs && node test-demo.cjs && node test-rgs.cjs",
+    "test:browser": "node test-browser.cjs && node test-engine.cjs && node test-motion.cjs",
+    "build": "python build.py"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

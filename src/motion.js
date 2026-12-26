@@ -4,7 +4,11 @@ const Stage = (() => {
   const grid = $('#grid'), portrait = $('.portrait'), head = $('#wyrm-head');
   const muzzle = $('#muzzle');
   const pref = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = null;
+  let active = null, quick = false, canSkip = true;
+  function options(fast, allowSkip) {
+    quick=fast;canSkip=allowSkip;
+    document.body.classList.toggle('fast',fast);
+  }
   const quiet = () => pref.matches;
   const unavailable = () => quiet() || document.hidden;
 
@@ -21,8 +25,9 @@ const Stage = (() => {
   }
   let skipAfter = Infinity, skipped = false;
   function skip() {
-    if (active && performance.now() >= skipAfter) {
+    if (canSkip && active && performance.now() >= skipAfter) {
       skipped = true;
+      LairAudio.stopAll();
       active();
     }
   }
@@ -34,8 +39,6 @@ const Stage = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) settleMotion(); });
   sync();
 
-  const clamp = n => Math.max(0, Math.min(1, n));
-  const mix = (a, b, k) => a + (b - a) * k;
   const ease = k => 1 - (1 - k) ** 3;
   const columns = 5;
 
@@ -55,7 +58,7 @@ const Stage = (() => {
       }
       function tick(now) {
         if (unavailable()) return end();
-        const elapsed = Math.max(0, now - start);
+        const elapsed = Math.max(0, now - start) * (quick ? 2.6 : 1);
         try { draw(clamp(elapsed / duration), elapsed, space()); }
         catch (error) { return end(error); }
         if (elapsed < duration) id = requestAnimationFrame(tick);
@@ -103,20 +106,7 @@ const Stage = (() => {
     seal.style.opacity = opacity;
   }
 
-  function star(x, y, r, color, opacity = 1) {
-    ctx.save();
-    ctx.globalAlpha = clamp(opacity);
-    ctx.fillStyle = color;
-    ctx.translate(x, y);
-    ctx.beginPath();
-    ctx.moveTo(0, -r);
-    ctx.quadraticCurveTo(r * .12, -r * .12, r * .73, 0);
-    ctx.quadraticCurveTo(r * .14, r * .15, 0, r);
-    ctx.quadraticCurveTo(-r * .16, r * .1, -r * .73, 0);
-    ctx.quadraticCurveTo(-r * .1, -r * .14, 0, -r);
-    ctx.fill();
-    ctx.restore();
-  }
+  const star=(...args)=>drawStar(ctx,...args);
 
   function paylines(rows, b, elapsed) {
     const opacity = clamp((520 - elapsed) / 265);
@@ -234,6 +224,7 @@ const Stage = (() => {
       if (!impact) {
         impact = { x: target.x + b.left, y: target.y + b.top };
         portrait.classList.add('hurt');
+        LairAudio.play('strike');
         Evolution.setArmor(armor, true);
       }
       const t = elapsed - contact;
@@ -276,7 +267,9 @@ const Stage = (() => {
     const colors = ['#16895a', '#22c277', '#61ef84', '#c5fa91', '#fff3aa'];
     title('JADEFANG BREATHES', 'Dragonfire');
     portrait.classList.add('charge');
+    let exhaled=false;
     return frame(1930, (p, elapsed, b) => {
+      if(!exhaled && p>=.13){exhaled=true;LairAudio.play('fire');}
       paylines(rows, b, elapsed);
       const t = elapsed / 1000, board = center(grid, b), m = center(muzzle, b);
       const dest = crown ? center(crown, b) : { x: board.x + board.w * .16, y: board.y };
@@ -319,10 +312,11 @@ const Stage = (() => {
     }, () => portrait.classList.remove('charge'));
   }
 
-  async function finale(ending) {
+  async function finale(ending, label) {
     const win = ending.victory;
     title(win ? 'ARMOR SHATTERED' : 'THE KEEP STANDS', win ? 'Dragon Tamed' : 'Hunt Over');
-    seal.querySelector('b').textContent = `${(ending.marks/100).toFixed(2)} GOLD`;
+    seal.querySelector('b').textContent = label;
+    LairAudio.play(win?'finish':'hold');
     portrait.classList.add(win ? 'yield' : 'guard');
     await frame(1450, (p, t, b) => {
       const point = center(grid, b);
@@ -341,7 +335,14 @@ const Stage = (() => {
     }, () => portrait.classList.remove('yield', 'guard'));
   }
 
-  async function present(res, cues, ending) {
+  async function present(res, cues) {
+    skipped=false;
+    if(quiet()&&!document.hidden){
+      for(const cue of cues){
+        const sound={bladeStrike:'strike',dragonfire:'fire',vaultEnter:'vault',orb:'orb',chest:'chest',ignite:'ignite'}[cue.type];
+        if(sound)LairAudio.play(sound);
+      }
+    }
     const entering = cues.some(c => c.type === 'vaultEnter');
     const powers = cues.filter(c => ['chest', 'orb', 'ignite'].includes(c.type));
     let exposed = false;
@@ -350,14 +351,14 @@ const Stage = (() => {
       exposed = true;
     }
     try {
-      await play(res, cues, ending, entering, powers, enter);
+      await play(res, cues, entering, powers, enter);
     } finally {
       if (res.damage) Evolution.setArmor(res.next.armor);
       if (entering) enter();
     }
   }
 
-  async function play(res, cues, ending, entering, powers, enter) {
+  async function play(res, cues, entering, powers, enter) {
     if (!ctx || !grid || unavailable()) return;
     skipAfter = performance.now() + 400;
     skipped = false;
@@ -386,6 +387,7 @@ const Stage = (() => {
       });
     }
     if (powers.length && !skipped && !unavailable()) {
+      for(const cue of powers)LairAudio.play(cue.type);
       await frame(1450, (p, elapsed, b) => {
         if (!strikeReady && !fireReady) paylines(rows, b, elapsed);
         Evolution.relics(p, powers);
@@ -393,13 +395,19 @@ const Stage = (() => {
     }
     if (entering && !skipped && !unavailable()) {
       skipAfter = performance.now() + 400;
+      LairAudio.play('vault');
       await frame(2400, p => {
         Evolution.sweep(p);
         if (p >= .5) enter();
       }, () => Evolution.sweep(1));
     }
-    if (ending && res.usedFree && !skipped && !unavailable()) await finale(ending);
   }
 
-  return { quiet, present };
+  async function close(ending,label) {
+    if(skipped || document.hidden)return;
+    if(quiet()){LairAudio.play(ending.victory?'finish':'hold');return;}
+    await finale(ending,label);
+  }
+
+  return { quiet, present, close, options, skipped:()=>skipped };
 })();

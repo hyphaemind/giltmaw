@@ -1,7 +1,5 @@
 const Evolution = (() => {
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const clamp = n => Math.max(0, Math.min(1, n));
-  const mix = (a, b, k) => a + (b - a) * k;
   const smoothstep = (a, b, x) => {
     const t = clamp((x - a) / (b - a || 1));
     return t * t * (3 - 2 * t);
@@ -803,22 +801,6 @@ const Evolution = (() => {
     relicsCanvas.className = 'evo-relics-canvas';
     relicsCanvas.setAttribute('aria-hidden', 'true');
     document.body.append(relicsCanvas);
-  }
-
-  function drawStar(ctx, x, y, r, color, alpha) {
-    if (alpha <= 0 || r <= 0) return;
-    ctx.save();
-    ctx.globalAlpha = clamp(alpha);
-    ctx.fillStyle = color;
-    ctx.translate(x, y);
-    ctx.beginPath();
-    ctx.moveTo(0, -r);
-    ctx.quadraticCurveTo(r * .14, -r * .14, r * .8, 0);
-    ctx.quadraticCurveTo(r * .14, r * .14, 0, r);
-    ctx.quadraticCurveTo(-r * .14, r * .14, -r * .8, 0);
-    ctx.quadraticCurveTo(-r * .14, -r * .14, 0, -r);
-    ctx.fill();
-    ctx.restore();
   }
 
   function drawColumnIgnite(ctx, rect, p, quiet) {

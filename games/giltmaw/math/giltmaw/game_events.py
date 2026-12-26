@@ -3,10 +3,11 @@ from src.state.books import Book
 
 class HuntBook(Book):
     def emit(self, kind, **values):
-        self.add_event(dict(index=len(self.events), type=kind, **values))
+        self.add_event(dict(index=len(self.events), type=kind, **values), copy=False)
 
-    def spin(self, board, result):
-        self.emit('reveal', board=board, usedFree=result['usedFree'])
+    def spin(self, board, result, vault_roll):
+        extra = {} if vault_roll is None else {'vaultRoll': vault_roll}
+        self.emit('reveal', board=board, usedFree=result['usedFree'], **extra)
         if result['damage']:
             self.emit('bladeStrike', damage=result['damage'], freeAward=result['freeAward'])
         if result['fire']:

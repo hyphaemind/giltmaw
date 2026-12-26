@@ -1,0 +1,186 @@
+{
+  "sdk_commit": "141b4e89065ac4400769709a919259a923430c4d",
+  "model": {
+    "rtp": 0.9628338622764165,
+    "base": 0.4962181698524266,
+    "feature": 0.46661569242399,
+    "trigger": 0.023508825795823585,
+    "vault": 0.004355091440947562,
+    "vault_mean": 12.97
+  },
+  "artifact": {
+    "counts": {
+      "hunts": 1000000,
+      "total_weight": 1003682919040,
+      "events": 4713898,
+      "spins": 1168507,
+      "gt_zero": 257476000000,
+      "gt_cost": 192259000000,
+      "hunt_triggers": 23445,
+      "vault_entries": 4392,
+      "cues": {
+        "orb": 15942,
+        "chest": 20833,
+        "dragonfire": 262868,
+        "ignite": 27264,
+        "bladeStrike": 41193,
+        "vaultEnter": 4392,
+        "vaultGift": 4392
+      }
+    },
+    "totals": {
+      "cost_hundredths": 100,
+      "wagered_hundredths": 100368291904000,
+      "payout_hundredths": 96704840000000,
+      "base_hundredths": 49595870000000,
+      "free_hundredths": 47108970000000
+    },
+    "rtp": 0.9634999078443618,
+    "raw_rtp": 0.9670484,
+    "raw_rtp_ci_95": [
+      0.9547534072626377,
+      0.9793433927373624
+    ],
+    "gt_zero_frequency": 0.25653121629913755,
+    "gt_cost_frequency": 0.19155352387972427,
+    "hunt_frequency": 0.02335897080167969,
+    "vault_frequency": 0.00437588397359681,
+    "std": 6.261708906430094,
+    "max": {
+      "hundredths": 116420,
+      "multiplier": 1164.2,
+      "count": 1,
+      "ids": [
+        257260
+      ],
+      "frequency": 9.963305950812409e-07
+    },
+    "weighted_breakdown": {
+      "base_rtp": 0.49413882670671855,
+      "free_rtp": 0.4693610811376432
+    },
+    "feature": {
+      "free_spins": 168507,
+      "blank_free_spins": 32974,
+      "blank_free_frequency": 0.19568326538363393,
+      "median_free_return": 10.0,
+      "median_hunt_return": 12.4,
+      "below_five_frequency": 0.010449989336745574,
+      "vault_prize_rows": {
+        "600": 3052,
+        "1500": 994,
+        "4000": 302,
+        "12000": 36,
+        "110000": 8
+      },
+      "top_vault_prize": 110000,
+      "top_vault_ids": [
+        23787,
+        65951,
+        133674,
+        257260,
+        791751,
+        816216,
+        844579,
+        940517
+      ],
+      "unique_round_payouts": 1328
+    },
+    "weights": {
+      "winning": 1000000,
+      "zero": 1004960
+    },
+    "max_book_bytes": 4557,
+    "demo": {
+      "counts": {
+        "hunts": 4096,
+        "total_weight": 3540425896,
+        "events": 19060,
+        "spins": 4715,
+        "gt_zero": 1000000000,
+        "gt_cost": 744000000,
+        "hunt_triggers": 86,
+        "vault_entries": 17,
+        "cues": {
+          "orb": 59,
+          "chest": 79,
+          "dragonfire": 1009,
+          "ignite": 106,
+          "bladeStrike": 151,
+          "vaultEnter": 17,
+          "vaultGift": 17
+        }
+      },
+      "totals": {
+        "cost_hundredths": 100,
+        "wagered_hundredths": 354042589600,
+        "payout_hundredths": 341120000000,
+        "base_hundredths": 191250000000,
+        "free_hundredths": 149870000000
+      },
+      "rtp": 0.9634999009170054,
+      "raw_rtp": 0.8328125,
+      "raw_rtp_ci_95": [
+        0.6980397231538493,
+        0.9675852768461506
+      ],
+      "gt_zero_frequency": 0.28245189403054805,
+      "gt_cost_frequency": 0.21014420915872772,
+      "hunt_frequency": 0.02429086288662713,
+      "vault_frequency": 0.004801682198519316,
+      "std": 4.720135983564391,
+      "max": {
+        "hundredths": 11780,
+        "multiplier": 117.8,
+        "count": 1,
+        "ids": [
+          2774
+        ],
+        "frequency": 0.000282451894030548
+      },
+      "weighted_breakdown": {
+        "base_rtp": 0.5401892473334231,
+        "free_rtp": 0.42331065358358233
+      },
+      "feature": {
+        "free_spins": 619,
+        "blank_free_spins": 114,
+        "blank_free_frequency": 0.1841680129240711,
+        "median_free_return": 9.5,
+        "median_hunt_return": 11.95,
+        "below_five_frequency": 0.011627906976744186,
+        "vault_prize_rows": {
+          "600": 14,
+          "1500": 3,
+          "4000": 0,
+          "12000": 0,
+          "110000": 0
+        },
+        "top_vault_prize": 110000,
+        "top_vault_ids": [],
+        "unique_round_payouts": 110
+      },
+      "weights": {
+        "winning": 1000000,
+        "zero": 820551
+      }
+    },
+    "demo_prefix_sha256": "88704460420e87dfcd0c689e8bbb3231af77ded74e6bccdb08d8b146154807dd",
+    "hashes": {
+      "books_base.jsonl.zst": "280755a5f042e7096a453a32b20bba0a3769f24abfaeedf15036a1e2f7abe47a",
+      "index.json": "4c75aaebdc344d26a01c3d012196a2c6301ef21026bab0dd4eb79bb41c80b54d",
+      "lookUpTable_base_0.csv": "aac97d57e2f275eb43a428bd3f416cb37c8ce0220b7ed220834c5ca26c5cab85"
+    },
+    "sizes": {
+      "books_base.jsonl.zst": 31772454,
+      "index.json": 104,
+      "lookUpTable_base_0.csv": 17369812
+    }
+  },
+  "sdk": {
+    "events": 4713898,
+    "population_std": 6.261708906430094,
+    "submission_issues": [],
+    "risk_failures": {}
+  }
+}

@@ -1,57 +1,71 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151119"><title>Jadefang</title><style>@@MOTIONCSS@@
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151119"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Jadefang</title><style>@@MOTIONCSS@@
 @@CSS@@
-@@EVOCSS@@</style></head>
+@@EVOCSS@@
+@@HUDCSS@@</style></head>
 <body class="opening">
 <div id="sparks" aria-hidden="true"></div>
+<div id="loading" role="status">Opening the lair…</div>
 <dialog id="guide" aria-label="How to play Jadefang">
   <div class="intro">
     <h1 tabindex="-1" autofocus class="brand" aria-label="Jadefang"></h1>
-    <p class="quest">Break 3 scales. <span>1 gold per round.</span></p>
+    <p class="quest" id="quest"></p>
     <div class="lessons">
       <article class="steel">
         <div class="scene" aria-hidden="true"><i class="S"></i><i class="S"></i><i class="S"></i></div>
-        <div><h2>Blade Strike</h2>
-        <p>A sword line breaks 1 scale per spin. The first triggers <b>7 free spins</b> with ×2 lines.</p>
-        <p>Third scale: <b>Ember Vault</b>. Add one spin and +12 on the last spin.</p></div>
+        <div><h2>Blade Strike</h2><p id="blades"></p></div>
       </article>
       <article class="spells">
         <div class="scene" aria-hidden="true"><i class="K"></i><i class="O"></i><i class="T"></i></div>
-        <div><h2>Relic Lines</h2>
-        <p>Match 3+ from the left in a row.</p>
-        <p class="pay"><b>3 → 1.20</b><b>4 → 3.50</b><b>5 → 20</b></p>
-        <p>Keys <b>+1</b>. Orbs <b>×2</b> lines. Torches <b>+0.20</b> per crown column.</p>
-        <small>Once per spin. Only lines multiply.</small></div>
+        <div><h2>Relic Lines</h2><p>Match 3+ from the left in a row. Keys open chests, orbs boost lines and torches light crowns.</p></div>
       </article>
       <article class="fire">
         <div class="scene" aria-hidden="true"><i class="E"></i><i class="E"></i><i class="E"></i></div>
-        <div><h2>Dragonfire</h2>
-        <p>Land <b>3+ emeralds</b> anywhere in one spin.</p>
-        <p>Collect <b>0.50</b> plus <b>0.20</b> for every <i class="C inline-icon" aria-hidden="true"></i> crown on the board.</p></div>
+        <div><h2>Dragonfire</h2><p id="flames"></p></div>
       </article>
     </div>
-    <button id="enter" class="gold">Enter the lair</button>
-    <small class="note">Recorded demo · Virtual gold only</small>
+    <div id="replayData" hidden></div>
+    <div class="actions"><button id="learn">Game rules</button><button id="enter" class="gold">Enter the lair</button></div>
+    <small class="note" id="summary"></small>
   </div>
 </dialog>
+<dialog id="book" aria-label="Hunt guide">
+  <div class="book-head"><strong id="chapter"></strong><button class="exit" aria-label="Close guide">×</button></div>
+  <div id="paper"></div>
+  <div class="book-nav"><button id="previous" aria-label="Previous page">‹</button><span id="pageNo"></span><button id="next" aria-label="Next page">›</button></div>
+</dialog>
+<dialog id="errorBox" aria-labelledby="problem"><h2 id="problem">Round interrupted</h2><p id="reason"></p><button id="retry" class="gold">Reconnect</button></dialog>
 <main hidden>
   <section class="cab" aria-label="Jadefang's lair">
-    <aside class="portrait"><div class="brand" role="img" aria-label="Jadefang"></div><div class="plate" role="img" aria-label="Jadefang, the emerald dragon">@@DRAGON@@</div></aside>
+    <aside class="portrait"><div class="brand" role="img" aria-label="Jadefang"></div><div class="plate" role="img" aria-label="Jadefang, the emerald dragon">@@DRAGON@@</div><div id="tiers" aria-label="Line multipliers"></div></aside>
     <section class="machine" aria-label="Reels"><div class="window"><div id="grid" aria-label="Five reels, four horizontal lines"></div></div><i></i><i></i><i></i><i></i></section>
     <canvas id="magic" aria-hidden="true"></canvas><div id="seal" aria-hidden="true"><small></small><strong></strong><b></b></div>
   </section>
   <div class="readout" role="status" aria-live="polite" aria-atomic="true"><strong id="verdict"></strong><small id="detail"></small></div>
   <div class="dock">
     <button id="rules" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/></svg></button>
-    <div class="value"><small>Gold</small><b id="balance"></b></div>
-    <div class="value"><small>Play</small><b id="cost"></b></div>
-    <div class="value"><small title="Round win">Win</small><b aria-label="Round win" id="win"></b></div>
-    <div class="value"><small>Free</small><b id="spins"></b></div>
-    <button id="spin" class="gold" aria-label="Spin"><span>Spin</span></button>
+    <div class="value" id="wallet"><small id="balanceName">Balance</small><b id="balance"></b></div>
+    <div class="value" id="amountBox"><small id="amountName">Play</small><b id="cost"></b><select id="level" aria-label="Play amount"></select></div>
+    <button class="value" id="receipt" title="Round details" aria-label="Round details"><small>Win</small><b id="win"></b></button>
+    <div class="value" id="remaining"><small>Free</small><b id="spins"></b></div>
+    <button id="spin" class="gold"><span>Spin</span></button>
   </div>
+  <div class="tools">
+    <button id="sound" aria-label="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="speed" aria-label="Fast animation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9 6-9 6zM12 6l9 6-9 6z"/></svg></button>
+  </div>
+  <span id="sessionInfo" hidden></span>
 </main>
-<script>const library=@@BOOKS@@;
+@@RECORDS@@
+<script>
+'use strict';
+const config=@@CONFIG@@;
 @@ENGINE@@
+@@CLIENT@@
+@@AUDIO@@
 @@MOTION@@
 @@EVOLUTION@@
-@@UI@@</script></body></html>
+@@HELP@@
+@@UI@@
+</script></body></html>

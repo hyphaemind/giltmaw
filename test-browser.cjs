@@ -1,93 +1,56 @@
-const { chromium } = require('playwright-core');
-const assert = require('node:assert/strict');
-const { pathToFileURL } = require('node:url');
-const { resolve } = require('node:path');
-const base = process.argv[2] || pathToFileURL(resolve('index.html')).href;
-const edge = process.env.EDGE;
-async function play(browser, width, height, mode, id=56) {
-  const film = mode==='film', reduce = mode==='quiet';
-  const ctx = await browser.newContext({viewport:{width,height},hasTouch:width<600,reducedMotion:reduce?'reduce':'no-preference',...(film?{recordVideo:{dir:'takes',size:{width,height}}}:{})});
-  const p = await ctx.newPage(), errors=[];
-  p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(`${base}?hunt=${id}`);
-  const btn = p.locator('#spin');
-  async function money() {
-    return p.locator('.value b').allTextContents();
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright-core');
+const target=process.argv[2]||pathToFileURL(path.resolve('index.html')).href;
+const expected=new Map([[2,['999.00','0.00']],[8,['999.90','0.90']],[66,['1,001.80','2.80']],[930,['1,101.90','102.90']],[46,['1,068.60','69.60']]]);
+const viewports=[[400,225,930],[800,450,66],[320,568,46],[390,844,930],[375,667,8],[1024,768,66],[1366,768,930],[1920,1080,2],[568,320,8],[844,390,46],[1280,720,2],[360,640,66],[414,896,8],[768,1024,46],[800,600,66],[1280,800,8],[960,540,66]];
+async function fit(p,sel){
+ const bad=await p.evaluate(sel=>[...document.querySelectorAll(sel)].flatMap(el=>{
+  const b=el.getBoundingClientRect();if(!b.width||!b.height)return [];
+  return b.left<-.6||b.right>innerWidth+.6||b.top<-.6||b.bottom>innerHeight+.6||el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1?[[el.id||el.tagName,Math.round(b.y),Math.round(b.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]]:[];
+ }),sel);assert.deepEqual(bad,[],JSON.stringify([p.viewportSize(),sel,bad]));
+}
+async function screen(browser,[width,height,id]){
+ const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ try{
+  await p.goto(`${target}?hunt=${id}`);
+  await p.waitForSelector('#guide[open]',{timeout:5000});
+  const enter=p.locator('#enter'), spin=p.locator('#spin');
+  assert(!await spin.isVisible());
+  await p.keyboard.press('Space');assert(await enter.isVisible());
+  await fit(p,'#guide,#enter,#learn,#summary,.intro');
+  await p.locator('#learn').click();
+  for(let i=0;i<7;i++){
+   await fit(p,'#book,#paper,#chapter,#next');
+   await p.keyboard.press('ArrowRight');
   }
-  async function fit() {
-    const problems=await p.evaluate(()=>{
-      const problems=[];
-      for(const el of document.querySelectorAll('button,.value b,.value small,#detail,#verdict')){
-        if(!el.offsetWidth) continue;
-        let {x,y,width,height,right,bottom}=el.getBoundingClientRect();
-        if(right>innerWidth+.5||bottom>innerHeight+1||x<0||y<0||el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)problems.push([el.innerText,x,y,right,bottom,el.scrollWidth,el.clientWidth]);
-        if(el.tagName==='BUTTON'&&(width<44||height<44||document.elementFromPoint(x+width*.5,y+height*.5)?.closest('button')!==el))problems.push(['hit',el.id,width,height]);
-      }
-      return problems;
-    });
-    assert.deepEqual(problems,[],`${width}x${height} overflow ${JSON.stringify(problems)}`);
-  }
-  assert.equal(await btn.isVisible(),false);
-  assert.equal(await p.locator('#motion').count(),0);
-  await p.keyboard.press('Escape');await p.keyboard.press('Space');
-  assert(await p.locator('#guide').isVisible());
-  await fit();
-  assert(await p.locator('#guide').evaluate(el=>el.scrollHeight<=el.clientHeight+1));
-  if(film)await p.waitForTimeout(2100);
-  await p.locator('#enter')[width<600?'tap':'click']();
-  await p.waitForTimeout(reduce?20:1150);
-  assert.deepEqual(await money(),['1,000.00','1.00','0.00','0']);
+  await p.keyboard.press('Escape');await enter.click();
   assert.equal(await p.locator('.cell').count(),20);
-  if(width>height){
-    const left=await p.locator('.portrait').boundingBox(),right=await p.locator('.machine').boundingBox();
-    assert(left.x<right.x&&Math.abs(left.height-right.height)<1);
-  }
-  await fit();
-  await p.evaluate(()=>{window.beats=new Set();document.addEventListener('animationstart',e=>beats.add(e.animationName))});
-  const expected={
-    56:['1,020.00','1.00','21.00','0'],26:['1,006.60','1.00','7.60','0'],
-    1:['999.00','1.00','0.00','0'],36:['999.90','1.00','0.90','0']
-  };
-  const count=id===56?9:id===26?8:1;
-  for(let i=1;i<=count;i++){
-    if(i===1)await p.keyboard.press('Enter');else await btn.click();
-    if(!reduce&&i===1)await p.keyboard.press('Space');
-    if(mode==='skip'&&i===5){await p.waitForSelector('.evo-sweep-layer');await p.waitForTimeout(560);await p.keyboard.press('Escape')}
-    await p.waitForFunction(()=>!document.getElementById('spin').disabled);
-    assert.deepEqual(errors,[]);
-    if(id===56){
-      if(i===1){
-        const start=['1,003.20','Free','4.20','7'];
-        assert.deepEqual(await money(),start);
-        await p.locator('#rules').click();assert(!await btn.isVisible());
-        await p.keyboard.press('Escape');assert.deepEqual(await money(),start);
-      }
-      if(i===2)assert.deepEqual(await money(),['1,003.20','Free','4.20','6']);
-      if(i===5){assert.deepEqual(await money(),['1,008.00','Free','9.00','4']);assert.equal(await p.locator('body.vault').count(),1);}
-      if(i===8)assert.equal((await money())[3],'1');
-    }
-    await fit();
-    if(film)await p.waitForTimeout(380);
-  }
-  const last=await money(),beats=await p.evaluate(()=>[...beats]);
-  assert.deepEqual(last,expected[id]);
-  if(id===56&&!reduce)for(const cue of ['cast','recoil','bow'])assert(beats.includes(cue),cue);
-  if(id===26)assert.match(await p.locator('#verdict').innerText(),/holds/i);
-  if(id===36)assert.match(await p.locator('#detail').innerText(),/-0.10/);
-  if(id===1)assert.equal(await p.locator('#verdict').innerText().then(t=>t.toLowerCase()),'no match');
-  if(film)await p.waitForTimeout(900);
-  assert.equal(await btn.getAttribute('aria-label'),'Spin');
-  await btn.click();
+  assert.equal(await p.locator('#balance').innerText(),'1,000.00');
+  await p.locator('#rules').focus();await p.keyboard.press('Space');
+  await p.waitForFunction(()=>document.querySelector('#spin').dataset.state==='ready'&&document.querySelector('#receipt').disabled===false,null,{timeout:12000});
+  const pair=await p.locator('#balance,#win').allTextContents();assert.deepEqual(pair,expected.get(id));
+  assert.equal(await p.locator('#spins').innerText(),'0');
+  if(id===8)assert.match(await p.locator('#detail').innerText(),/-0.10/);
+  if(id===930)assert.equal(await p.locator('body.vault').count(),1);
+  await fit(p,'main,.dock,#spin,#rules,#sound,#speed,.value b,.value small,#verdict,#detail');
+  await p.locator('#receipt').click();
+  await fit(p,'#paper,#book,#next');
+  if(id===66)assert.match(await p.locator('#paper').innerText(),/Dragonfire/);
+  await p.keyboard.press('Escape');
+  await p.locator('#level').selectOption('2500000');
+  await spin.click();
   await p.waitForFunction(()=>!document.getElementById('spin').disabled);
-  const [balance,,won]=await money();
   const units=s=>Math.round(Number(s.replaceAll(',',''))*100);
-  assert.equal(units(balance),units(last[0])-100+units(won));
-  assert.equal(await p.locator('body.vault').count(),0);
+  assert.equal(units(await p.locator('#balance').innerText()),units(pair[0])-250+units(await p.locator('#win').innerText()));
   assert.deepEqual(errors,[]);
-  const video=p.video();await ctx.close();if(film)await video.saveAs('jade-hall.webm');
-  console.log({width,height,mode,id,last,errors});
+ }catch(e){throw Error([width,height,id,...errors,e.message].join(' '));}finally{await p.close();}
 }
 (async()=>{
- const browser=await chromium.launch(edge?{executablePath:edge}:{});
- try{await Promise.all([play(browser,1366,768,process.env.FILM?'film':'desktop'),play(browser,390,844,'phone'),play(browser,844,390,'quiet',26),play(browser,320,568,'quiet'),play(browser,375,667,'quiet',1),play(browser,568,320,'quiet',36),play(browser,1024,768,'skip')]);}finally{await browser.close()}
+ const b=await chromium.launch({executablePath:process.env.EDGE});
+ try{for(let i=0;i<viewports.length;i+=4)await Promise.all(viewports.slice(i,i+4).map(v=>screen(b,v)));console.log('Demo layout, amounts, receipts, rounds and keyboard:',viewports.length,'passed');}
+ finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

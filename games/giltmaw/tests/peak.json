@@ -1,0 +1,456 @@
+{
+  "id": 257260,
+  "payoutMultiplier": 116420,
+  "events": [
+    {
+      "index": 0,
+      "type": "huntStart",
+      "state": {
+        "armor": 3,
+        "free": 0,
+        "marks": 0,
+        "done": false
+      }
+    },
+    {
+      "index": 1,
+      "type": "reveal",
+      "board": [
+        "SSSOK",
+        "SESTK",
+        "CSEOE",
+        "CSKSS"
+      ],
+      "usedFree": false
+    },
+    {
+      "index": 2,
+      "type": "bladeStrike",
+      "damage": 1,
+      "freeAward": 7
+    },
+    {
+      "index": 3,
+      "type": "dragonfire",
+      "crowns": 2,
+      "bonus": 90
+    },
+    {
+      "index": 4,
+      "type": "settle",
+      "hits": [
+        {
+          "row": 0,
+          "n": 3,
+          "symbol": "S",
+          "win": 100
+        }
+      ],
+      "line": 100,
+      "lineMultiplier": 1,
+      "fire": true,
+      "bonus": 90,
+      "gems": 3,
+      "crowns": 2,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 1,
+      "freeAward": 7,
+      "total": 190,
+      "usedFree": false,
+      "next": {
+        "armor": 2,
+        "free": 7,
+        "marks": 190,
+        "done": false
+      }
+    },
+    {
+      "index": 5,
+      "type": "reveal",
+      "board": [
+        "KCCSS",
+        "SETEE",
+        "SCEKS",
+        "TKCSK"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 6,
+      "type": "dragonfire",
+      "crowns": 4,
+      "bonus": 130
+    },
+    {
+      "index": 7,
+      "type": "settle",
+      "hits": [],
+      "line": 0,
+      "lineMultiplier": 2,
+      "fire": true,
+      "bonus": 130,
+      "gems": 4,
+      "crowns": 4,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 0,
+      "freeAward": 0,
+      "total": 130,
+      "usedFree": true,
+      "next": {
+        "armor": 2,
+        "free": 6,
+        "marks": 320,
+        "done": false
+      }
+    },
+    {
+      "index": 8,
+      "type": "reveal",
+      "board": [
+        "TSECC",
+        "COKOC",
+        "SOESC",
+        "EEKKS"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 9,
+      "type": "dragonfire",
+      "crowns": 5,
+      "bonus": 150
+    },
+    {
+      "index": 10,
+      "type": "settle",
+      "hits": [],
+      "line": 0,
+      "lineMultiplier": 2,
+      "fire": true,
+      "bonus": 150,
+      "gems": 4,
+      "crowns": 5,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 0,
+      "freeAward": 0,
+      "total": 150,
+      "usedFree": true,
+      "next": {
+        "armor": 2,
+        "free": 5,
+        "marks": 470,
+        "done": false
+      }
+    },
+    {
+      "index": 11,
+      "type": "reveal",
+      "board": [
+        "ESTEO",
+        "STKES",
+        "SCTEO",
+        "EOOCE"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 12,
+      "type": "dragonfire",
+      "crowns": 2,
+      "bonus": 90
+    },
+    {
+      "index": 13,
+      "type": "settle",
+      "hits": [],
+      "line": 0,
+      "lineMultiplier": 2,
+      "fire": true,
+      "bonus": 90,
+      "gems": 6,
+      "crowns": 2,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 0,
+      "freeAward": 0,
+      "total": 90,
+      "usedFree": true,
+      "next": {
+        "armor": 2,
+        "free": 4,
+        "marks": 560,
+        "done": false
+      }
+    },
+    {
+      "index": 14,
+      "type": "reveal",
+      "board": [
+        "SCSCC",
+        "SETSS",
+        "SOCSE",
+        "SECTS"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 15,
+      "type": "dragonfire",
+      "crowns": 5,
+      "bonus": 150
+    },
+    {
+      "index": 16,
+      "type": "settle",
+      "hits": [],
+      "line": 0,
+      "lineMultiplier": 2,
+      "fire": true,
+      "bonus": 150,
+      "gems": 3,
+      "crowns": 5,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 0,
+      "freeAward": 0,
+      "total": 150,
+      "usedFree": true,
+      "next": {
+        "armor": 2,
+        "free": 3,
+        "marks": 710,
+        "done": false
+      }
+    },
+    {
+      "index": 17,
+      "type": "reveal",
+      "board": [
+        "OSSSC",
+        "OSCOE",
+        "SCSEE",
+        "SSSSS"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 18,
+      "type": "bladeStrike",
+      "damage": 1,
+      "freeAward": 0
+    },
+    {
+      "index": 19,
+      "type": "dragonfire",
+      "crowns": 3,
+      "bonus": 110
+    },
+    {
+      "index": 20,
+      "type": "settle",
+      "hits": [
+        {
+          "row": 3,
+          "n": 5,
+          "symbol": "S",
+          "win": 5000
+        }
+      ],
+      "line": 5000,
+      "lineMultiplier": 2,
+      "fire": true,
+      "bonus": 110,
+      "gems": 3,
+      "crowns": 3,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 1,
+      "freeAward": 0,
+      "total": 5110,
+      "usedFree": true,
+      "next": {
+        "armor": 1,
+        "free": 2,
+        "marks": 5820,
+        "done": false
+      }
+    },
+    {
+      "index": 21,
+      "type": "reveal",
+      "board": [
+        "SCETE",
+        "CECEE",
+        "SECCT",
+        "TCSSK"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 22,
+      "type": "dragonfire",
+      "crowns": 6,
+      "bonus": 170
+    },
+    {
+      "index": 23,
+      "type": "settle",
+      "hits": [],
+      "line": 0,
+      "lineMultiplier": 3,
+      "fire": true,
+      "bonus": 170,
+      "gems": 6,
+      "crowns": 6,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 0,
+      "freeAward": 0,
+      "total": 170,
+      "usedFree": true,
+      "next": {
+        "armor": 1,
+        "free": 1,
+        "marks": 5990,
+        "done": false
+      }
+    },
+    {
+      "index": 24,
+      "type": "reveal",
+      "board": [
+        "KSEOC",
+        "CCKOK",
+        "SSSCS",
+        "CKSEO"
+      ],
+      "usedFree": true
+    },
+    {
+      "index": 25,
+      "type": "bladeStrike",
+      "damage": 1,
+      "freeAward": 1
+    },
+    {
+      "index": 26,
+      "type": "vaultEnter",
+      "free": 1
+    },
+    {
+      "index": 27,
+      "type": "settle",
+      "hits": [
+        {
+          "row": 2,
+          "n": 3,
+          "symbol": "S",
+          "win": 300
+        }
+      ],
+      "line": 300,
+      "lineMultiplier": 3,
+      "fire": false,
+      "bonus": 0,
+      "gems": 2,
+      "crowns": 5,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 0,
+      "damage": 1,
+      "freeAward": 1,
+      "total": 300,
+      "usedFree": true,
+      "next": {
+        "armor": 0,
+        "free": 1,
+        "marks": 6290,
+        "done": false
+      }
+    },
+    {
+      "index": 28,
+      "type": "reveal",
+      "board": [
+        "SSTSE",
+        "ETECS",
+        "TSSCT",
+        "CCSTO"
+      ],
+      "usedFree": true,
+      "vaultRoll": 9993
+    },
+    {
+      "index": 29,
+      "type": "dragonfire",
+      "crowns": 4,
+      "bonus": 130
+    },
+    {
+      "index": 30,
+      "type": "vaultGift",
+      "marks": 110000
+    },
+    {
+      "index": 31,
+      "type": "settle",
+      "hits": [],
+      "line": 0,
+      "lineMultiplier": 5,
+      "fire": true,
+      "bonus": 130,
+      "gems": 3,
+      "crowns": 4,
+      "chest": 0,
+      "orb": 1,
+      "columns": [],
+      "ignite": 0,
+      "vault": 110000,
+      "damage": 0,
+      "freeAward": 0,
+      "total": 110130,
+      "usedFree": true,
+      "next": {
+        "armor": 0,
+        "free": 0,
+        "marks": 116420,
+        "done": true
+      }
+    },
+    {
+      "index": 32,
+      "type": "huntEnd",
+      "marks": 116420,
+      "victory": true
+    }
+  ],
+  "criteria": "base",
+  "baseGameWins": 1.9,
+  "freeGameWins": 1162.3
+}
