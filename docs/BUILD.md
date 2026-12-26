@@ -24,7 +24,7 @@ Alternatively, set `EDGE` to an absolute Chrome or Edge executable path instead 
 | `docs/math-0.6.0.json` | Full weighted table, independent model, recording subset, SDK checks and file hashes. |
 | `operator/` | [Operator images and reproduction notes](MEDIA.md). |
 
-Tap the play amount to open the level grid, or use the adjacent arrows to move one level at a time. Neither action starts a round. Escape cancels the picker. The previous result and receipt retain the original cost. Amount controls are locked during playback and absent from read-only replay. The return, maximum and demo notice are on page five of Game rules, not on the entrance screen.
+Tap the play amount to open the level grid, or use the adjacent arrows to move one level at a time. Neither action starts a round. Escape cancels the picker. Where enabled, the Space shortcut starts a round only on Spin or the page background. Focused controls keep their own keyboard actions. The previous result and receipt retain the original cost. Amount controls are locked during playback and absent from read-only replay. The return, maximum and demo notice are on page five of Game rules, not on the entrance screen.
 
 The default demo samples with replacement from 4,096 recordings using its own calibrated weights. Both the RTP and maximum in the help panel describe the loaded build. The public subset reaches **117.8×**, not the full table's **1,164.2×**. Its vault records contain only 6× and 15× gifts. Reloading resets the virtual balance. Add `?hunt=2` (zero), `?hunt=8` (0.9×), `?hunt=66` (line and fire), `?hunt=46` (free spins), `?hunt=930` (vault) or `?hunt=2774` (demo peak) to force the first recording only. This is not server replay.
 

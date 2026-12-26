@@ -272,9 +272,11 @@
   dial.onclick=spin;
   document.addEventListener('keydown',e=>{
     if(e.repeat&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();return;}
-    if(e.code!=='Space'||e.altKey||e.metaKey||e.ctrlKey||e.target.closest?.('#amountBox'))return;
+    if(e.code!=='Space'||(e.target!==dial&&e.target!==document.body))return;
     if(document.querySelector('dialog[open]'))return;
-    e.preventDefault();if(!client.jurisdiction.disabledSpacebar&&(!replay||e.target===dial))spin();
+    e.preventDefault();
+    if(e.altKey||e.metaKey||e.ctrlKey||client.jurisdiction.disabledSpacebar)return;
+    if(!replay||e.target===dial)spin();
   });
   addEventListener('resize',()=>{
     if(!main.hidden)for(const el of document.querySelectorAll('.value b,#verdict,#detail')){el.classList.remove('wrap');fit(el);}

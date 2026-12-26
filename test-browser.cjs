@@ -39,14 +39,26 @@ async function screen(browser,[width,height,id]){
    });
    assert(hit,`Amount control ${id} is too small or covered`);
   }
-  await p.locator('#rules').focus();await p.keyboard.press('Space');
+  await p.locator('#rules').press('Space');
+  assert(await p.isVisible('#book'),'Space on Game rules must open the book, not start a round');
+  await p.keyboard.press('Escape');
+  for(const control of ['#sound','#speed']){
+   const button=p.locator(control), before=await button.getAttribute('aria-pressed');
+   await button.press('Space');
+   assert.notEqual(await button.getAttribute('aria-pressed'),before);
+   await button.press('Space');
+  }
+  assert.equal(await p.locator('#balance').innerText(),'1,000.00');
+  assert(await p.isDisabled('#receipt'));
+  await spin.press('Space');
   await p.waitForFunction(()=>document.querySelector('#spin').dataset.state==='ready'&&document.querySelector('#receipt').disabled===false,null,{timeout:12000});
   const pair=await p.locator('#balance,#win').allTextContents();assert.deepEqual(pair,expected.get(id));
   assert.equal(await p.locator('#spins').innerText(),'0');
   if(id===8)assert.match(await p.locator('#detail').innerText(),/-0.10/);
   if(id===930)assert.equal(await p.locator('body.vault').count(),1);
   await fit(p,'main,.dock,#spin,#rules,#sound,#speed,.value b,.value small,#verdict,#detail');
-  await p.locator('#receipt').click();
+  await p.locator('#receipt').press('Space');
+  assert(await p.isVisible('#book'));
   await fit(p,'#paper,#book,#next');
   if(id===66)assert.match(await p.locator('#paper').innerText(),/Dragonfire/);
   await p.keyboard.press('Escape');
@@ -90,7 +102,9 @@ async function compactSocial(browser){
   await p.tap('#level');await p.tap('#amounts [data-amount="1000000"]');
   assert.equal(await p.locator('#balance').innerText(),'1,000.00 SC');
   assert(await p.isDisabled('#receipt'));
-  await p.tap('#spin');
+  await p.locator('#level').blur();
+  assert.equal(await p.evaluate(()=>document.activeElement.tagName),'BODY');
+  await p.keyboard.press('Space');
   await p.locator('#receipt:enabled').waitFor();
   assert.deepEqual(await p.locator('#balance,#win').allTextContents(),['1,101.90 SC','102.90 SC']);
   await fit(p,'.dock,.value small,.value b,#spin,#verdict,#detail');
