@@ -244,6 +244,7 @@
   level.onclick=()=>{
     if(!canEdit())return;
     LairAudio.unlock();LairAudio.play('tap');
+    level.focus({preventScroll:true});
     picker.showModal();
     amounts.querySelector('[aria-pressed="true"]')?.focus();
   };
@@ -258,7 +259,6 @@
     client.amount=next;picker.close();update();
   };
   $('closePicker').onclick=()=>{LairAudio.unlock();LairAudio.play('tap');picker.close();};
-  picker.addEventListener('close',()=>{if(!main.hidden&&!replay)level.focus({preventScroll:true});});
   guide.oncancel=e=>e.preventDefault();
   $('enter').onclick=enter;
   $('rules').onclick=$('learn').onclick=()=>Guide.rules(client);

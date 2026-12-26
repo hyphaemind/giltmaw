@@ -102,8 +102,14 @@ async function compactSocial(browser){
   await p.tap('#level');await p.tap('#amounts [data-amount="1000000"]');
   assert.equal(await p.locator('#balance').innerText(),'1,000.00 SC');
   assert(await p.isDisabled('#receipt'));
-  await p.locator('#level').blur();
-  assert.equal(await p.evaluate(()=>document.activeElement.tagName),'BODY');
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'level');
+  await p.tap('#level');
+  const afterClose=await p.locator('#picker').evaluate(picker=>new Promise(resolve=>{
+   picker.addEventListener('close',()=>resolve(document.activeElement.tagName),{once:true});
+   picker.querySelector('#closePicker').click();
+   document.querySelector('#level').blur();
+  }));
+  assert.equal(afterClose,'BODY','A delayed close event stole focus from the page');
   await p.keyboard.press('Space');
   await p.locator('#receipt:enabled').waitFor();
   assert.deepEqual(await p.locator('#balance,#win').allTextContents(),['1,101.90 SC','102.90 SC']);
