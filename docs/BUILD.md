@@ -51,7 +51,8 @@ On Windows use `py -3.12` and activate `.venv/Scripts/activate` in Git Bash. Do 
 
 - `test.cjs` reconciles each award and the end of all 4,096 demo recordings. `test-demo.cjs` checks both edges of every weighted interval and a single debit/credit cycle.
 - `test-rgs.cjs` checks the [wallet and replay adapter](RGS.md). `test-engine.cjs` intercepts every network request, including an interrupted free-spin feature, resume, two viewings of one replay and a full-table maximum outside the demo.
-- `test-browser.cjs` measures 17 emulated viewports including 400 × 225. `test-motion.cjs` rotates the viewport during a hunt, checks the sound graph and mute persistence, and switches to reduced motion in flight. No test initiates a transaction on a remote wallet.
+- `test-browser.cjs` measures 17 emulated viewports, plus a 400 × 225 social round with fallback fonts. It checks label overflow and keeps the digits of each amount on one line. `test-motion.cjs` rotates the viewport during a hunt, checks the sound graph and mute persistence, and switches to reduced motion in flight. No test initiates a transaction on a remote wallet.
+- `css-layout`: the compact dock uses its own grid proportions so wider labels fit without moving the reels.
 - `dialog` and `responsive-design` guide choices: native modal focus and Escape handling, buttons kept reachable in compact layouts, and multi-page information rather than scrolling the game frame.
 - `.github/workflows/verify.yml` rebuilds the clients and full package without publishing. The public demo is still served from `main` at the repository root.
 

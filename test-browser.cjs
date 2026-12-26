@@ -49,8 +49,30 @@ async function screen(browser,[width,height,id]){
   assert.deepEqual(errors,[]);
  }catch(e){throw Error([width,height,id,...errors,e.message].join(' '));}finally{await p.close();}
 }
+async function compactSocial(browser){
+ const p=await browser.newPage({viewport:{width:400,height:225},reducedMotion:'reduce',hasTouch:true});
+ try{
+  await p.goto(`${target}?hunt=930&social=true&currency=XSC`);
+  await p.addStyleTag({content:':root{--ui:Arial,sans-serif}'});
+  await p.tap('#enter');
+  await fit(p,'.dock,.value small,#verdict,#detail');
+  await p.tap('#spin');
+  await p.locator('#receipt:enabled').waitFor();
+  assert.deepEqual(await p.locator('#balance,#win').allTextContents(),['1,101.90 SC','102.90 SC']);
+  await fit(p,'.dock,.value small,.value b,#spin,#verdict,#detail');
+  for(const number of await p.locator('.value b').all()){
+   const lines=await number.evaluate(el=>{
+    const range=document.createRange();
+    range.setStart(el.firstChild,0);
+    range.setEnd(el.firstChild,el.textContent.split(' ')[0].length);
+    return range.getClientRects().length;
+   });
+   assert.equal(lines,1,'A numeric amount split across lines');
+  }
+ }finally{await p.close();}
+}
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.EDGE});
- try{for(let i=0;i<viewports.length;i+=4)await Promise.all(viewports.slice(i,i+4).map(v=>screen(b,v)));console.log('Demo layout, amounts, receipts, rounds and keyboard:',viewports.length,'passed');}
+ try{await compactSocial(b);console.log('Compact social HUD with fallback fonts passed');for(let i=0;i<viewports.length;i+=4)await Promise.all(viewports.slice(i,i+4).map(v=>screen(b,v)));console.log('Demo layout, amounts, receipts, rounds and keyboard:',viewports.length,'passed');}
  finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
