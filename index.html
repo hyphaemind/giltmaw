@@ -165,7 +165,7 @@ h2{font:900 1.72em/.99 var(--display);text-transform:uppercase;letter-spacing:-.
 article p{margin:.6em auto 0;width:92%;line-height:1.28;font-weight:550;text-wrap:pretty}
 article b{color:var(--bright)}article small{display:block;font-size:.8em;margin:.62em .4em 0;color:#e9dacf}
 .pay{display:flex;gap:.4em;justify-content:center}.pay b{padding:.1em .55em;background:#ffffff0d;border:1px solid #e7c7ff57;border-radius:3px;font-size:.94em}
-#enter{min-height:46px;height:min(7dvh,78px);margin-top:1.15dvh;min-width:27%;padding:0 2em}.note{color:#f7e6c7;text-shadow:0 1px 3px black;font-size:clamp(12px,1.7dvh,18px)}
+#enter{min-height:46px;height:min(7dvh,78px);margin-top:1.15dvh;min-width:27%;padding:0 2em}
 main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw,169dvh,2200px);height:100dvh;margin:auto;display:grid;grid-template-columns:40% 60%;grid-template-rows:minmax(0,1fr) var(--dock);padding:4.6dvh 0 2.2dvh;row-gap:2dvh;align-content:center}
 .cab{grid-column:1/-1;position:relative;display:grid;grid-template-columns:40% 60%;min-height:0}
 .portrait{position:relative;height:100%;min-height:0;pointer-events:none}
@@ -190,7 +190,7 @@ main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw
 #grid .cell.flame{box-shadow:inset 0 0 26px #12e3898f}.cell.flame .glyph{filter:drop-shadow(0 0 6px #69f5a9)}
 .readout{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;text-shadow:0 2px 4px #000,0 0 14px #000;background:radial-gradient(ellipse,#050a10cf,transparent 70%);padding-right:4%}
 #verdict{color:var(--sun);font:bold clamp(20px,min(2.3vw,3.9dvh),42px)/1.12 var(--display)}#detail{font-size:clamp(14px,min(1.35vw,2.3dvh),24px);font-weight:600}
-.dock{display:grid;grid-template-columns:auto 1.36fr 1fr 1fr .8fr 1.32fr;align-items:center;border:1px solid #e4b067;border-radius:6px;background:linear-gradient(#312739,#15121e 72%,#211923);box-shadow:0 0 0 2px #170b0b,inset 0 0 0 3px #191017,inset 0 0 0 4px #ab794448,0 6px 18px #0009;padding:clamp(7px,1.35dvh,15px);container-type:inline-size}
+.dock{display:grid;grid-template-columns:auto 1.35fr 1.86fr 1.06fr .74fr 1.21fr;align-items:center;border:1px solid #e4b067;border-radius:6px;background:linear-gradient(#312739,#15121e 72%,#211923);box-shadow:0 0 0 2px #170b0b,inset 0 0 0 3px #191017,inset 0 0 0 4px #ab794448,0 6px 18px #0009;padding:clamp(7px,1.35dvh,15px);container-type:inline-size}
 #rules{width:clamp(44px,7cqi,74px);height:100%;min-height:44px;border:1px solid #af814b;background:linear-gradient(#453446,#211927);border-radius:4px;color:#ffe3ac;display:grid;place-items:center;padding:0}
 #rules svg{width:56%}
 .value{padding-left:1.65cqi;display:grid;gap:2px;font-variant-numeric:tabular-nums}
@@ -205,11 +205,11 @@ main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw
  .intro{width:94vw}.lessons{font-size:clamp(14px,1.8vw,20px)}
 }
 @media (max-height:580px) and (orientation:landscape){
- main{--dock:60px;padding:3dvh 0 2dvh;row-gap:2.5dvh;width:min(96vw,190dvh)}
+ main{--dock:64px;padding:3dvh 0 2dvh;row-gap:2.5dvh;width:min(96vw,190dvh)}
  .dock{padding:6px}.value b{font-size:clamp(12px,2.95cqi,19px)}#spin{font-size:clamp(14px,3.3cqi,24px)}
  .intro{width:96vw;gap:1.2dvh;padding:1.6dvh 0}.intro .brand{height:12dvh}.quest{font-size:15px}.lessons{gap:1.6%;font-size:clamp(11px,2.9dvh,15px)}
  article{padding:.45em .35em .65em}.scene{height:17dvh}h2{font-size:1.55em;margin:.36em 0 .25em}article p{margin:.33em auto 0;width:98%;line-height:1.17}article small{margin:.26em 0 0;font-size:.88em}
- #enter{font-size:15px;min-height:44px}.note{font-size:11px}
+ #enter{font-size:15px;min-height:44px}
 }
 @media (orientation:portrait){
  body::before{background-size:cover;background-position:17% center}
@@ -228,15 +228,15 @@ main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw
  article{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:.65em;text-align:left;padding:.8em;min-height:17dvh}
  article p,article small{margin:.4em 0 0;width:100%}h2{font-size:1.5em;margin:.1em 0 .24em}article small{font-size:.88em}
  .scene{height:100%;min-height:84px}.scene i{position:absolute;width:51%;height:50%}.scene i:first-child{top:1%;left:4%}.scene i:nth-child(2){width:65%;height:62%;bottom:2%;left:19%}.scene i:last-child{top:3%;right:3%}
- .pay{justify-content:start}.pay b{padding:.15em .39em}.note{font-size:clamp(11px,3.1vw,16px)}#enter{width:80%;padding:0}
+ .pay{justify-content:start}.pay b{padding:.15em .39em}#enter{width:80%;padding:0}
 }
 @media (orientation:portrait) and (max-height:735px){
  .intro{gap:8px;padding:1dvh 0}.intro .brand{height:7.6dvh}.lessons{gap:14px}.quest{margin-bottom:.4em}.scene{min-height:75px}article{padding:.7em}article p{line-height:1.2}
 }
-@media (max-width:370px) and (orientation:portrait){.dock{padding:6px}.value small{font-size:8px}.value b{font-size:11px}#spin{font-size:12px}.note{font-size:10px}.quest{font-size:13px}.intro{gap:8px}.scene{min-height:75px}article{padding:.64em;grid-template-columns:24% 1fr}article p{line-height:1.16}.lessons{font-size:12px}.intro .brand{height:6.5dvh}.intro{padding:1dvh 0}}
+@media (max-width:370px) and (orientation:portrait){.dock{padding:6px}.value small{font-size:8px}.value b{font-size:11px}#spin{font-size:12px}.quest{font-size:13px}.intro{gap:8px}.scene{min-height:75px}article{padding:.64em;grid-template-columns:24% 1fr}article p{line-height:1.16}.lessons{font-size:12px}.intro .brand{height:6.5dvh}.intro{padding:1dvh 0}}
 @media (prefers-reduced-motion:reduce){.scene:before,.scene i,#sparks i{animation:none}#sparks{display:none}}@media (orientation:landscape) and (max-width:640px){
   main{width:97vw;grid-template-columns:35% 65%}.cab{grid-template-columns:35% 65%}
-  .intro{gap:4px;padding:3px 0}.intro .brand{min-height:0;height:10dvh}.quest{font-size:12px}.lessons{font-size:10px}.note{font-size:10px}
+  .intro{gap:4px;padding:3px 0}.intro .brand{min-height:0;height:10dvh}.quest{font-size:12px}.lessons{font-size:10px}
   article p{width:100%}.scene{height:13dvh}.pay b{padding:.05em .22em}#enter{min-height:44px}
   .value b{font-size:11px}.value small{font-size:8px}.value{padding-left:1.1cqi}#verdict{font-size:15px}#detail{font-size:11px}
 }
@@ -633,7 +633,7 @@ html,body{touch-action:manipulation;overflow:hidden}
 #learn,#book button,.tools button{border:1px solid #c49f61;background:linear-gradient(#3b3341,#17141c);color:#ffe4ad;border-radius:6px;font:700 1em var(--ui);height:44px}
 .actions #enter,.actions #learn{height:clamp(44px,7dvh,78px);margin:0}
 .actions #learn{padding:0 1.1em;font-size:clamp(14px,2dvh,24px)}
-.note{text-align:center}#replayData{font-weight:700;color:#a4ffdc;text-align:center}
+#replayData{font-weight:700;color:#a4ffdc;text-align:center}
 #book,#errorBox{padding:clamp(10px,3dvh,32px);margin:auto;width:min(94vw,640px);max-width:none;max-height:96dvh;background:radial-gradient(ellipse at top,#28373a,#17131e 78%);border:1px solid var(--sun);border-radius:10px;color:#ffeed0;box-shadow:0 0 0 3px #1f1714,0 0 0 4px #ab7d45,0 20px 50px #0008}
 #book::backdrop,#errorBox::backdrop{background:#090712d8}
 #book[open]{display:grid;height:min(91dvh,540px);grid-template-rows:auto minmax(0,1fr) auto;gap:min(1.6dvh,14px)}
@@ -671,9 +671,37 @@ body.fast .portrait.charge #wyrm-head,body.fast .portrait.charge #wyrm-wing{anim
 .value small{font-size:clamp(10px,1.65cqi,21px)}
 #receipt{background:none;text-align:left;font-family:inherit;padding-block:0;border-radius:0}
 #receipt:enabled small{text-decoration:underline;text-underline-offset:2px;color:var(--sun)}
-#amountBox{position:relative}#amountBox:has(select:focus-visible){outline:2px solid #c7ffea}
-#level{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font:16px var(--ui)}
-body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
+#amountBox{min-width:0;align-self:stretch;display:flex;align-items:stretch;border-inline-start:1px solid #95745755}
+#amountBox+#receipt{border-inline-start:1px solid #95745755}
+.amount-value{flex:1;position:relative;min-width:0;align-content:center;padding-inline:1.2cqi .55cqi}
+#level{position:absolute;inset:0;padding:0;border-radius:5px;background:transparent;color:var(--sun)}
+#level:enabled:hover,#level:focus-visible{background:#ffe2a112;box-shadow:inset 0 0 0 1px #deb56880}
+#level:focus-visible,.steps button:focus-visible{outline-offset:-2px}
+#cost{color:#ffedcf}
+.steps{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));width:clamp(35px,5.8cqi,52px);margin-inline-end:.6cqi;border-left:1px solid #c49f6144}
+.steps button{display:grid;place-items:center;padding:0;background:transparent;border-radius:4px;color:#f4d99f}
+.steps button:hover:enabled,.steps button:focus-visible{background:#ffdda615;color:#fff3cc}
+.steps button:active:enabled{background:#68fac42a;color:#acffe0;transform:scale(.91)}
+.steps button:disabled{opacity:.3}
+.steps svg{width:clamp(17px,2.65cqi,26px);height:100%;max-height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#picker{width:min(440px,93vw);max-width:none;max-height:94dvh;padding:0;margin:auto;border-radius:13px;color:#fff1d0;border:1px solid #ecc983;background:radial-gradient(ellipse at top,#293b3c,#1c1724 67%);box-shadow:0 0 0 3px #160f14,0 0 0 4px #a57a46,0 20px 65px #000a}
+#picker[open]{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#picker::backdrop{background:#08070fbd;backdrop-filter:blur(4px)}
+.picker-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 7px 21px;border-bottom:1px solid #c49f6144;gap:6px}
+#pickerTitle{font:800 clamp(18px,5vw,23px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.025em;color:#ffdf9a}
+#closePicker{width:44px;height:44px;font:400 27px/1 var(--ui);background:transparent;border-radius:50%;color:#ffe4ad}
+#closePicker:hover{background:#fff1}
+#amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:18px;overflow:auto;overscroll-behavior:contain;scroll-padding:10px}
+#amounts button{min-height:48px;padding:9px 4px;border-radius:8px;border:1px solid #b59461;background:linear-gradient(#ffffff12,#ffffff06);color:#fff0d6;font-weight:650;font-size:clamp(14px,4vw,18px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#amounts button:hover{border-color:#ffe6a6;background:#ffe6a616}
+#amounts [aria-pressed=true]{color:#aaffdb;border-color:#90ecc6;background:linear-gradient(#185448,#113831);box-shadow:inset 0 0 0 1px #a5ffdb3b,0 0 12px #35c79b30}
+#amounts button:focus-visible{outline:2px solid #ffe5a1;outline-offset:2px}
+@container (max-width:620px){#amountName span{display:none}.amount-value{padding-inline:.85cqi .4cqi}}
+@media (max-width:375px){#amounts{padding:12px;gap:7px}}
+@media (orientation:landscape) and (max-height:350px){
+ .picker-head{padding:1px 8px 1px 14px}#pickerTitle{font-size:17px}#closePicker{height:36px;width:38px}
+ #amounts{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px}#amounts button{font-size:14px;min-height:41px;padding:5px 2px}
+}
 #verdict,#detail{max-width:100%;line-height:1.26;white-space:nowrap}
 .replay .dock{grid-template-columns:auto 1.28fr 1.3fr .7fr 1.5fr}
 .replay #spin{font-size:clamp(12px,2.65cqi,26px)}
@@ -682,7 +710,7 @@ body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
  .portrait .brand{left:52%;width:48%}
  #tiers{bottom:8%;left:auto;right:0;transform:none;font-size:clamp(12px,3.75vw,22px)}
  .actions #enter{width:auto;min-width:52%;font-size:clamp(14px,4.3vw,25px);padding:0 .7em}.actions #learn{padding:0 .7em}
- .readout{flex-direction:column;gap:0}.dock{grid-template-columns:44px 1.55fr 1.18fr 1.13fr .79fr 1.15fr}
+ .readout{flex-direction:column;gap:0}.dock{grid-template-columns:44px 1.55fr 2.1fr 1.26fr .85fr 1.18fr}
  .replay .dock{grid-template-columns:44px 1.1fr 1.3fr .71fr 1.18fr}
  #book{height:min(82dvh,520px)}
 }
@@ -706,7 +734,7 @@ body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
 @media (orientation:landscape) and (max-height:280px){
  .intro{gap:5px;width:95vw}.intro .brand{height:15dvh}.quest{font-size:12px}
  .lessons{gap:9px;font-size:10px}.scene{height:20dvh}article p{display:none}article{padding:.25em .32em .48em}article:before{width:9px;height:9px;top:-5px;left:calc(50% - 4px)}
- h2{font-size:1.25em;margin:.27em 0 0}.actions{margin-top:3px}.actions #enter,.actions #learn{min-height:32px;height:32px}.note,#replayData{font-size:11px}
+ h2{font-size:1.25em;margin:.27em 0 0}.actions{margin-top:3px}.actions #enter,.actions #learn{min-height:32px;height:32px}#replayData{font-size:11px}
  main{--dock:46px;row-gap:5px;padding:6px 0 4px;grid-template-columns:31% 69%}.cab{grid-template-columns:36% 64%}
  .dock{grid-template-columns:34px 1.5fr 1.15fr 1.25fr .87fr 1.06fr;padding:4px}#rules,#spin{min-height:34px}#rules{width:33px}#spin{font-size:12px}
  #tiers{font-size:10px;left:50%}.value{padding-inline:3px 1px;gap:0}.value b{font-size:11px}
@@ -715,6 +743,20 @@ body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
  #verdict{font-size:13px}#detail{font-size:11px;white-space:normal;text-wrap:balance;line-height:1.18}#seal strong{font-size:22px}
  .readout{padding:0 4px 0 0}.machine{padding:4px}.machine i:not(.glyph){width:9px}
  #sessionInfo{font-size:10px;top:4px;right:4px}main:has(#sessionInfo:not([hidden])){padding-top:17px}
+}
+@container (max-width:415px){
+ .value{padding-inline:3px 1px}.value small{letter-spacing:0}.steps{width:32px;margin-inline-end:1px}
+}
+@media (orientation:portrait) and (max-width:355px){
+ .dock{grid-template-columns:38px 1.5fr 2.03fr 1.18fr 32px 1.04fr}#rules{width:100%}
+ .steps{width:29px}.value{gap:1px}
+}
+@media (orientation:landscape) and (max-width:550px), (orientation:landscape) and (max-height:280px){
+ body:not(.replay) main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 19px var(--dock);row-gap:3px}
+ body:not(.replay) .readout{flex-direction:row;gap:9px;padding:0}
+ body:not(.replay) .dock{grid-template-columns:34px 1.43fr 2.38fr 1.15fr .75fr 1.1fr}
+ .steps{grid-template-rows:1fr;grid-template-columns:1fr 1fr;width:clamp(54px,16cqi,76px);gap:1px}
+ .steps button{min-width:0}.steps svg{width:16px}
 }
 @media (prefers-reduced-motion:reduce){.portrait #wyrm-head,.portrait #wyrm-wing{transition:none}}</style></head>
 <body class="opening">
@@ -740,7 +782,6 @@ body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
     </div>
     <div id="replayData" hidden></div>
     <div class="actions"><button id="learn">Game rules</button><button id="enter" class="gold">Enter the lair</button></div>
-    <small class="note" id="summary"></small>
   </div>
 </dialog>
 <dialog id="book" aria-label="Hunt guide">
@@ -749,6 +790,7 @@ body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
   <div class="book-nav"><button id="previous" aria-label="Previous page">‹</button><span id="pageNo"></span><button id="next" aria-label="Next page">›</button></div>
 </dialog>
 <dialog id="errorBox" aria-labelledby="problem"><h2 id="problem">Round interrupted</h2><p id="reason"></p><button id="retry" class="gold">Reconnect</button></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle"><div class="picker-head"><strong id="pickerTitle">Select amount</strong><button id="closePicker" aria-label="Close">×</button></div><div id="amounts"></div></dialog>
 <main hidden>
   <section class="cab" aria-label="Jadefang's lair">
     <aside class="portrait"><div class="brand" role="img" aria-label="Jadefang"></div><div class="plate" role="img" aria-label="Jadefang, the emerald dragon"><svg xmlns="http://www.w3.org/2000/svg" width="480" height="540" preserveAspectRatio="xMidYMax meet" viewBox="30 68 390 458" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
@@ -2255,7 +2297,7 @@ body:not(.replay) #amountName:after{content:' ▾';color:#fdd07c}
   <div class="dock">
     <button id="rules" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/></svg></button>
     <div class="value" id="wallet"><small id="balanceName">Balance</small><b id="balance"></b></div>
-    <div class="value" id="amountBox"><small id="amountName">Play</small><b id="cost"></b><select id="level" aria-label="Play amount"></select></div>
+    <div id="amountBox"><div class="value amount-value"><small id="amountName">Play<span> amount</span></small><b id="cost"></b><button id="level" aria-haspopup="dialog" aria-controls="picker" aria-label="Play amount"></button></div><div class="steps"><button id="higher" aria-label="Increase play amount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button id="lower" aria-label="Decrease play amount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
     <button class="value" id="receipt" title="Round details" aria-label="Round details"><small>Win</small><b id="win"></b></button>
     <div class="value" id="remaining"><small>Free</small><b id="spins"></b></div>
     <button id="spin" class="gold"><span>Spin</span></button>
@@ -4520,19 +4562,18 @@ const Guide = (()=>{
   function overview(){
     $('blades').textContent=`A base sword line breaks one scale and starts ${r.huntSpins} free spins. Break all three to open the Ember Vault.`;
     $('flames').textContent=`${r.fireThreshold}+ emeralds anywhere release fire. Each crown adds ${times(r.fireCrown)} to the ${times(r.fireBase)} reward.`;
-    $('summary').textContent=`${config.demo?'Recorded demo':'Base'} · ${stats()}`;
   }
   function rules(client){
     const names=Ledger.names;
     const table=Object.keys(r.pays).map(k=>`<tr><th>${symbol(k)}${names[k]}</th>${r.pays[k].map(n=>`<td>${times(n)}</td>`).join('')}</tr>`).join('');
-    const env=config.demo?'Demo only. Virtual coins have no real value and reset on reload. This library is a subset of the full game and has its own return and maximum.':client.replay?'Replay only. No balance changes.':'One play includes the entire round. Only the server determines and settles the result.';
+    const env=config.demo?'Recorded demo. Virtual coins have no real value and reset on reload. This library is a subset of the full game and has its own return and maximum.':client.replay?'Replay only. No balance changes.':'One play includes the entire round. Only the server determines and settles the result.';
     const a=[
       ['Relic values',`<table><thead><tr><th>Symbol</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${table}</tbody></table>`],
       ['Scoring',`<p>Four horizontal lines. On each row, the longest run of 3–5 identical symbols from the left wins once. All values multiply your play amount. Line wins add together.</p><p>Each power applies once per spin. A key line adds ${times(r.chest)}. An orb line multiplies all line wins by ${r.orb}, including free spin boosts. A torch line adds ${times(r.ignite)} per column with a crown.</p>`],
       ['Dragon hunt',`<p>A sword line breaks one scale at most per spin. The first strike grants ${r.huntSpins} free spins. Line strength starts at 1× and changes to ${r.multipliers.slice(1).join('×, ')}× on spins after each broken scale.</p><p>${r.fireThreshold}+ emeralds anywhere on one board add ${times(r.fireBase)} plus ${times(r.fireCrown)} per crown, even without a matching row. Only line wins multiply.</p>`],
       ['Ember Vault',`<p>Break the last scale to add one free spin. Play all spins left. The final spin reveals one vault prize in addition to its other wins.</p><p class="prizes">${r.vault.map(times).join(' · ')}</p><p>No further extensions. Every round resets all three scales.</p>`],
       ['Base · 1×',`<p class="math">${stats()}</p><p>${env}</p><p>Return is a long-run average, not a prediction for this session. A win below the play amount is a net loss.</p>`],
-      ['Controls',client.replay?'<p>Play starts the recording. Play again repeats it. Win shows the round total. Select it to review each spin. The speaker toggles sound. The arrows change animation speed when available.</p>':`<p>Spin${client.jurisdiction.disabledSpacebar?'':' or Space'} starts one round. Select Play to change the amount. Free spins follow automatically and never start another round.</p><p>Win shows the gross round total. Tap it for details. The book opens this guide. The speaker toggles sound. Arrows change animation speed where allowed.</p>`],
+      ['Controls',client.replay?'<p>Play starts the recording. Play again repeats it. Win shows the round total. Select it to review each spin. The speaker toggles sound. Fast-forward changes animation speed when available.</p>':`<p>Spin${client.jurisdiction.disabledSpacebar?'':' or Space'} starts one round. Tap the amount to choose a value, or use the arrows beside it. Free spins follow automatically and never start another round.</p><p>Win shows the gross round total. Tap it for details. The book opens this guide. The speaker toggles sound. Fast-forward changes animation speed where allowed.</p>`],
       ['Game notice',`<p>A malfunction cancels all plays and wins. A stable internet connection is required for connected play. If disconnected, reload to complete any unfinished round.</p><p>Returns reflect many rounds. Graphics are illustrative, not a physical device. In connected play, the remote game server alone settles wins, never the browser. TM and © 2026 Engine.</p>`]
     ];
     open(a,0);
@@ -4583,11 +4624,13 @@ const Guide = (()=>{
     $('sparks').append(spark);
   }
   const idle=['KOEST','SCOKT','TOECS','CTSKO'],wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const client=new RoundSource(location.search), level=$('level'), sound=$('sound'), speed=$('speed');
+  const client=new RoundSource(location.search), sound=$('sound'), speed=$('speed');
+  const level=$('level'), higher=$('higher'), lower=$('lower'), steps=$('amountBox').querySelector('.steps');
+  const picker=$('picker'), amounts=$('amounts');
   const fmt=n=>Ledger.money(n,client.currency,client.social);
   const times=n=>`${Number((n/100).toFixed(2))}×`;
   const opened=performance.now();
-  let busy=false,fast=false,round=null,turns=[],accepted=0,net=0,pending=null;
+  let busy=false,fast=false,locked=false,round=null,turns=[],accepted=0,net=0,pending=null;
   const replay=client.replay;
   if(replay)$('loading').textContent='Loading replay…';
   const pools=Object.fromEntries(Object.entries(config.rules.weights).map(([mode,weights])=>[mode,Object.entries(weights).map(([key,n])=>key.repeat(n)).join('')]));
@@ -4619,8 +4662,17 @@ const Guide = (()=>{
     dial.firstElementChild.textContent=label;dial.setAttribute('aria-label',label);
     dial.dataset.state=busy?'moving':'ready';dial.disabled=busy;
     $('receipt').disabled=busy||!turns.length;$('rules').disabled=busy;
-    level.disabled=busy||replay;
-    if(!replay){value('balance',fmt(client.balance));level.value=String(client.amount);}
+    const list=client.levels, idx=list.indexOf(client.amount), blocked=busy||replay||Boolean(pending)||locked;
+    const active=document.activeElement, wasStep=active===higher||active===lower;
+    level.disabled=blocked;
+    higher.disabled=blocked||idx<0||idx>=list.length-1;
+    lower.disabled=blocked||idx<=0;
+    if(wasStep&&active.disabled&&!blocked&&!main.hidden&&!document.querySelector('dialog[open]'))level.focus({preventScroll:true});
+    level.setAttribute('aria-label',`Play amount: ${fmt(client.amount)}`);
+    if(!replay){
+      value('balance',fmt(client.balance));
+      for(const btn of amounts.children)btn.setAttribute('aria-pressed',String(Number(btn.dataset.amount)===client.amount));
+    }
     value('cost',fmt(client.amount));
     sessionInfo();
   }
@@ -4710,6 +4762,7 @@ const Guide = (()=>{
     }
   }
   function fail(e,allowReturn=false){
+    if(!allowReturn)locked=true;
     LairAudio.stopAll();$('loading').hidden=true;
     const box=$('errorBox');
     $('problem').textContent=replay?'Replay unavailable':allowReturn?'Check play amount':'Connection interrupted';
@@ -4773,7 +4826,7 @@ const Guide = (()=>{
     speed.hidden=!!flags.disabledTurbo;
     audioState();Guide.overview();
     document.body.classList.toggle('replay',replay);
-    $('wallet').hidden=level.hidden=!!replay;
+    $('wallet').hidden=level.hidden=steps.hidden=!!replay;
     if(config.demo&&!client.social)$('balanceName').textContent='Gold';
     $('quest').textContent=pending?replay?'Round replay':'Continue your hunt':'Break three scales. Open the Ember Vault.';
     if(replay){
@@ -4782,16 +4835,46 @@ const Guide = (()=>{
       data.textContent=`Base · ${fmt(pending.amount)} × ${pending.costMultiplier} = ${fmt(pending.amount)}`;
       $('enter').textContent='Play';
     }else{
-      for(const n of client.levels)level.add(new Option(fmt(n),String(n)));
+      for(const n of client.levels){
+        const btn=document.createElement('button');
+        btn.textContent=fmt(n);
+        btn.dataset.amount=String(n);
+        btn.setAttribute('aria-pressed',String(n===client.amount));
+        amounts.append(btn);
+      }
       if(pending)$('enter').textContent='Resume';
       if(flags.displaySessionTimer)setInterval(sessionInfo,1000);
     }
     $('loading').hidden=true;guide.showModal();
   }
-  level.onchange=()=>{
-    if(busy||replay||!client.levels.includes(Number(level.value)))return;
-    client.amount=Number(level.value);update();dial.focus();
+  function canEdit(){
+    return !busy&&!replay&&!pending&&!locked&&!main.hidden&&!document.querySelector('dialog[open]');
+  }
+  function step(delta){
+    if(!canEdit())return;
+    const list=client.levels, idx=list.indexOf(client.amount), next=list[idx+delta];
+    if(idx<0||next===undefined)return;
+    LairAudio.unlock();LairAudio.play('tap');
+    client.amount=next;update();
+  }
+  level.onclick=()=>{
+    if(!canEdit())return;
+    LairAudio.unlock();LairAudio.play('tap');
+    picker.showModal();
+    amounts.querySelector('[aria-pressed="true"]')?.focus();
   };
+  higher.onclick=()=>step(1);
+  lower.onclick=()=>step(-1);
+  amounts.onclick=e=>{
+    const btn=e.target.closest('button[data-amount]');
+    if(!btn||busy||replay||pending||locked||!picker.open)return;
+    const next=Number(btn.dataset.amount);
+    if(!client.levels.includes(next))return;
+    LairAudio.unlock();LairAudio.play('tap');
+    client.amount=next;picker.close();update();
+  };
+  $('closePicker').onclick=()=>{LairAudio.unlock();LairAudio.play('tap');picker.close();};
+  picker.addEventListener('close',()=>{if(!main.hidden&&!replay)level.focus({preventScroll:true});});
   guide.oncancel=e=>e.preventDefault();
   $('enter').onclick=enter;
   $('rules').onclick=$('learn').onclick=()=>Guide.rules(client);
@@ -4805,7 +4888,7 @@ const Guide = (()=>{
   dial.onclick=spin;
   document.addEventListener('keydown',e=>{
     if(e.repeat&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();return;}
-    if(e.code!=='Space'||e.altKey||e.metaKey||e.ctrlKey||e.target===level)return;
+    if(e.code!=='Space'||e.altKey||e.metaKey||e.ctrlKey||e.target.closest?.('#amountBox'))return;
     if(document.querySelector('dialog[open]'))return;
     e.preventDefault();if(!client.jurisdiction.disabledSpacebar&&(!replay||e.target===dial))spin();
   });

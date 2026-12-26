@@ -47,18 +47,22 @@ async function normal(b){
   if(path==='/bet/event')return {event:body.event};
   if(path==='/wallet/end-round')return {balance:balance(8900000)};
  });
- assert.match(await text(p,'summary'),/1,?164\.2×/);
+ assert.doesNotMatch(await p.locator('#guide').innerText(),/RTP|Maximum|Recorded demo/i);
  await p.click('#learn');
  for(let i=0;i<7;i++){
    assert.doesNotMatch(await p.locator('#book').innerText(),restricted);
+   if(i===4)assert.match(await text(p,'paper'),/1,?164\.2×/);
    assert(await p.evaluate(()=>{const s=document.querySelector('#paper');return s.scrollHeight<=s.clientHeight+1}));
    await p.keyboard.press('ArrowRight');
  }
  await p.keyboard.press('Escape');await p.click('#enter');
  assert.equal(await text(p,'balance'),'8.00 SC');
- assert.equal(await p.locator('#level option').count(),4);
+ await p.click('#level');
+ assert.deepEqual(await p.locator('#amounts button').allTextContents(),['0.10 SC','0.50 SC','1.00 SC','5.00 SC']);
+ assert.doesNotMatch(await p.locator('#picker').innerText(),restricted);
+ await p.keyboard.press('Escape');
  assert(!await p.isVisible('#speed'));
- await p.selectOption('#level','500000');await p.keyboard.press('Space');
+ await p.click('#lower');assert.equal(await text(p,'cost'),'0.50 SC');await p.locator('#spin').focus();await p.keyboard.press('Space');
  assert.equal(calls.length,1);
  await p.evaluate(()=>{window.wins=[];const el=document.querySelector('#win');new MutationObserver(()=>wins.push(el.textContent)).observe(el,{childList:true});document.querySelector('#spin').click();document.querySelector('#spin').click()});
  await waitDone(p);
@@ -85,7 +89,7 @@ async function recover(b){
   }
   if(path==='/wallet/end-round')return {balance:balance(58950000)};
  },390,844);
- await p.click('#enter');await p.selectOption('#level','500000');await p.click('#spin');
+ await p.click('#enter');await p.click('#level');await p.click('#amounts [data-amount="500000"]');await p.click('#spin');
  await p.waitForSelector('#errorBox[open]');assert.equal(step,3);
  await p.click('#retry');await p.waitForSelector('#guide[open]');assert.match(await text(p,'enter'),/Resume/);
  await p.click('#enter');await waitDone(p);
@@ -101,6 +105,7 @@ async function watch(b){
  assert.match(await text(p,'replayData'),/0\.50 GC/);
  await p.click('#enter');await waitDone(p);
  assert(!await p.isVisible('#balance'));assert(!await p.isVisible('#level'));
+ assert(!await p.isVisible('#higher'));assert(!await p.isVisible('#lower'));
  assert.equal(await text(p,'win'),'51.45 GC');assert.match(await text(p,'verdict'),/102.9×/);
  assert.match(await text(p,'spin'),/Play again/);
  assert.match(await text(p,'amountName'),/1×/);

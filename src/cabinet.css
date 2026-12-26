@@ -37,7 +37,7 @@ h2{font:900 1.72em/.99 var(--display);text-transform:uppercase;letter-spacing:-.
 article p{margin:.6em auto 0;width:92%;line-height:1.28;font-weight:550;text-wrap:pretty}
 article b{color:var(--bright)}article small{display:block;font-size:.8em;margin:.62em .4em 0;color:#e9dacf}
 .pay{display:flex;gap:.4em;justify-content:center}.pay b{padding:.1em .55em;background:#ffffff0d;border:1px solid #e7c7ff57;border-radius:3px;font-size:.94em}
-#enter{min-height:46px;height:min(7dvh,78px);margin-top:1.15dvh;min-width:27%;padding:0 2em}.note{color:#f7e6c7;text-shadow:0 1px 3px black;font-size:clamp(12px,1.7dvh,18px)}
+#enter{min-height:46px;height:min(7dvh,78px);margin-top:1.15dvh;min-width:27%;padding:0 2em}
 main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw,169dvh,2200px);height:100dvh;margin:auto;display:grid;grid-template-columns:40% 60%;grid-template-rows:minmax(0,1fr) var(--dock);padding:4.6dvh 0 2.2dvh;row-gap:2dvh;align-content:center}
 .cab{grid-column:1/-1;position:relative;display:grid;grid-template-columns:40% 60%;min-height:0}
 .portrait{position:relative;height:100%;min-height:0;pointer-events:none}
@@ -62,7 +62,7 @@ main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw
 #grid .cell.flame{box-shadow:inset 0 0 26px #12e3898f}.cell.flame .glyph{filter:drop-shadow(0 0 6px #69f5a9)}
 .readout{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;text-shadow:0 2px 4px #000,0 0 14px #000;background:radial-gradient(ellipse,#050a10cf,transparent 70%);padding-right:4%}
 #verdict{color:var(--sun);font:bold clamp(20px,min(2.3vw,3.9dvh),42px)/1.12 var(--display)}#detail{font-size:clamp(14px,min(1.35vw,2.3dvh),24px);font-weight:600}
-.dock{display:grid;grid-template-columns:auto 1.36fr 1fr 1fr .8fr 1.32fr;align-items:center;border:1px solid #e4b067;border-radius:6px;background:linear-gradient(#312739,#15121e 72%,#211923);box-shadow:0 0 0 2px #170b0b,inset 0 0 0 3px #191017,inset 0 0 0 4px #ab794448,0 6px 18px #0009;padding:clamp(7px,1.35dvh,15px);container-type:inline-size}
+.dock{display:grid;grid-template-columns:auto 1.35fr 1.86fr 1.06fr .74fr 1.21fr;align-items:center;border:1px solid #e4b067;border-radius:6px;background:linear-gradient(#312739,#15121e 72%,#211923);box-shadow:0 0 0 2px #170b0b,inset 0 0 0 3px #191017,inset 0 0 0 4px #ab794448,0 6px 18px #0009;padding:clamp(7px,1.35dvh,15px);container-type:inline-size}
 #rules{width:clamp(44px,7cqi,74px);height:100%;min-height:44px;border:1px solid #af814b;background:linear-gradient(#453446,#211927);border-radius:4px;color:#ffe3ac;display:grid;place-items:center;padding:0}
 #rules svg{width:56%}
 .value{padding-left:1.65cqi;display:grid;gap:2px;font-variant-numeric:tabular-nums}
@@ -77,11 +77,11 @@ main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw
  .intro{width:94vw}.lessons{font-size:clamp(14px,1.8vw,20px)}
 }
 @media (max-height:580px) and (orientation:landscape){
- main{--dock:60px;padding:3dvh 0 2dvh;row-gap:2.5dvh;width:min(96vw,190dvh)}
+ main{--dock:64px;padding:3dvh 0 2dvh;row-gap:2.5dvh;width:min(96vw,190dvh)}
  .dock{padding:6px}.value b{font-size:clamp(12px,2.95cqi,19px)}#spin{font-size:clamp(14px,3.3cqi,24px)}
  .intro{width:96vw;gap:1.2dvh;padding:1.6dvh 0}.intro .brand{height:12dvh}.quest{font-size:15px}.lessons{gap:1.6%;font-size:clamp(11px,2.9dvh,15px)}
  article{padding:.45em .35em .65em}.scene{height:17dvh}h2{font-size:1.55em;margin:.36em 0 .25em}article p{margin:.33em auto 0;width:98%;line-height:1.17}article small{margin:.26em 0 0;font-size:.88em}
- #enter{font-size:15px;min-height:44px}.note{font-size:11px}
+ #enter{font-size:15px;min-height:44px}
 }
 @media (orientation:portrait){
  body::before{background-size:cover;background-position:17% center}
@@ -100,15 +100,15 @@ main{--dock:clamp(70px,10.8dvh,122px);position:relative;z-index:2;width:min(95vw
  article{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:.65em;text-align:left;padding:.8em;min-height:17dvh}
  article p,article small{margin:.4em 0 0;width:100%}h2{font-size:1.5em;margin:.1em 0 .24em}article small{font-size:.88em}
  .scene{height:100%;min-height:84px}.scene i{position:absolute;width:51%;height:50%}.scene i:first-child{top:1%;left:4%}.scene i:nth-child(2){width:65%;height:62%;bottom:2%;left:19%}.scene i:last-child{top:3%;right:3%}
- .pay{justify-content:start}.pay b{padding:.15em .39em}.note{font-size:clamp(11px,3.1vw,16px)}#enter{width:80%;padding:0}
+ .pay{justify-content:start}.pay b{padding:.15em .39em}#enter{width:80%;padding:0}
 }
 @media (orientation:portrait) and (max-height:735px){
  .intro{gap:8px;padding:1dvh 0}.intro .brand{height:7.6dvh}.lessons{gap:14px}.quest{margin-bottom:.4em}.scene{min-height:75px}article{padding:.7em}article p{line-height:1.2}
 }
-@media (max-width:370px) and (orientation:portrait){.dock{padding:6px}.value small{font-size:8px}.value b{font-size:11px}#spin{font-size:12px}.note{font-size:10px}.quest{font-size:13px}.intro{gap:8px}.scene{min-height:75px}article{padding:.64em;grid-template-columns:24% 1fr}article p{line-height:1.16}.lessons{font-size:12px}.intro .brand{height:6.5dvh}.intro{padding:1dvh 0}}
+@media (max-width:370px) and (orientation:portrait){.dock{padding:6px}.value small{font-size:8px}.value b{font-size:11px}#spin{font-size:12px}.quest{font-size:13px}.intro{gap:8px}.scene{min-height:75px}article{padding:.64em;grid-template-columns:24% 1fr}article p{line-height:1.16}.lessons{font-size:12px}.intro .brand{height:6.5dvh}.intro{padding:1dvh 0}}
 @media (prefers-reduced-motion:reduce){.scene:before,.scene i,#sparks i{animation:none}#sparks{display:none}}@media (orientation:landscape) and (max-width:640px){
   main{width:97vw;grid-template-columns:35% 65%}.cab{grid-template-columns:35% 65%}
-  .intro{gap:4px;padding:3px 0}.intro .brand{min-height:0;height:10dvh}.quest{font-size:12px}.lessons{font-size:10px}.note{font-size:10px}
+  .intro{gap:4px;padding:3px 0}.intro .brand{min-height:0;height:10dvh}.quest{font-size:12px}.lessons{font-size:10px}
   article p{width:100%}.scene{height:13dvh}.pay b{padding:.05em .22em}#enter{min-height:44px}
   .value b{font-size:11px}.value small{font-size:8px}.value{padding-left:1.1cqi}#verdict{font-size:15px}#detail{font-size:11px}
 }

@@ -8,11 +8,13 @@
     $('sparks').append(spark);
   }
   const idle=['KOEST','SCOKT','TOECS','CTSKO'],wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const client=new RoundSource(location.search), level=$('level'), sound=$('sound'), speed=$('speed');
+  const client=new RoundSource(location.search), sound=$('sound'), speed=$('speed');
+  const level=$('level'), higher=$('higher'), lower=$('lower'), steps=$('amountBox').querySelector('.steps');
+  const picker=$('picker'), amounts=$('amounts');
   const fmt=n=>Ledger.money(n,client.currency,client.social);
   const times=n=>`${Number((n/100).toFixed(2))}×`;
   const opened=performance.now();
-  let busy=false,fast=false,round=null,turns=[],accepted=0,net=0,pending=null;
+  let busy=false,fast=false,locked=false,round=null,turns=[],accepted=0,net=0,pending=null;
   const replay=client.replay;
   if(replay)$('loading').textContent='Loading replay…';
   const pools=Object.fromEntries(Object.entries(config.rules.weights).map(([mode,weights])=>[mode,Object.entries(weights).map(([key,n])=>key.repeat(n)).join('')]));
@@ -44,8 +46,17 @@
     dial.firstElementChild.textContent=label;dial.setAttribute('aria-label',label);
     dial.dataset.state=busy?'moving':'ready';dial.disabled=busy;
     $('receipt').disabled=busy||!turns.length;$('rules').disabled=busy;
-    level.disabled=busy||replay;
-    if(!replay){value('balance',fmt(client.balance));level.value=String(client.amount);}
+    const list=client.levels, idx=list.indexOf(client.amount), blocked=busy||replay||Boolean(pending)||locked;
+    const active=document.activeElement, wasStep=active===higher||active===lower;
+    level.disabled=blocked;
+    higher.disabled=blocked||idx<0||idx>=list.length-1;
+    lower.disabled=blocked||idx<=0;
+    if(wasStep&&active.disabled&&!blocked&&!main.hidden&&!document.querySelector('dialog[open]'))level.focus({preventScroll:true});
+    level.setAttribute('aria-label',`Play amount: ${fmt(client.amount)}`);
+    if(!replay){
+      value('balance',fmt(client.balance));
+      for(const btn of amounts.children)btn.setAttribute('aria-pressed',String(Number(btn.dataset.amount)===client.amount));
+    }
     value('cost',fmt(client.amount));
     sessionInfo();
   }
@@ -135,6 +146,7 @@
     }
   }
   function fail(e,allowReturn=false){
+    if(!allowReturn)locked=true;
     LairAudio.stopAll();$('loading').hidden=true;
     const box=$('errorBox');
     $('problem').textContent=replay?'Replay unavailable':allowReturn?'Check play amount':'Connection interrupted';
@@ -198,7 +210,7 @@
     speed.hidden=!!flags.disabledTurbo;
     audioState();Guide.overview();
     document.body.classList.toggle('replay',replay);
-    $('wallet').hidden=level.hidden=!!replay;
+    $('wallet').hidden=level.hidden=steps.hidden=!!replay;
     if(config.demo&&!client.social)$('balanceName').textContent='Gold';
     $('quest').textContent=pending?replay?'Round replay':'Continue your hunt':'Break three scales. Open the Ember Vault.';
     if(replay){
@@ -207,16 +219,46 @@
       data.textContent=`Base · ${fmt(pending.amount)} × ${pending.costMultiplier} = ${fmt(pending.amount)}`;
       $('enter').textContent='Play';
     }else{
-      for(const n of client.levels)level.add(new Option(fmt(n),String(n)));
+      for(const n of client.levels){
+        const btn=document.createElement('button');
+        btn.textContent=fmt(n);
+        btn.dataset.amount=String(n);
+        btn.setAttribute('aria-pressed',String(n===client.amount));
+        amounts.append(btn);
+      }
       if(pending)$('enter').textContent='Resume';
       if(flags.displaySessionTimer)setInterval(sessionInfo,1000);
     }
     $('loading').hidden=true;guide.showModal();
   }
-  level.onchange=()=>{
-    if(busy||replay||!client.levels.includes(Number(level.value)))return;
-    client.amount=Number(level.value);update();dial.focus();
+  function canEdit(){
+    return !busy&&!replay&&!pending&&!locked&&!main.hidden&&!document.querySelector('dialog[open]');
+  }
+  function step(delta){
+    if(!canEdit())return;
+    const list=client.levels, idx=list.indexOf(client.amount), next=list[idx+delta];
+    if(idx<0||next===undefined)return;
+    LairAudio.unlock();LairAudio.play('tap');
+    client.amount=next;update();
+  }
+  level.onclick=()=>{
+    if(!canEdit())return;
+    LairAudio.unlock();LairAudio.play('tap');
+    picker.showModal();
+    amounts.querySelector('[aria-pressed="true"]')?.focus();
   };
+  higher.onclick=()=>step(1);
+  lower.onclick=()=>step(-1);
+  amounts.onclick=e=>{
+    const btn=e.target.closest('button[data-amount]');
+    if(!btn||busy||replay||pending||locked||!picker.open)return;
+    const next=Number(btn.dataset.amount);
+    if(!client.levels.includes(next))return;
+    LairAudio.unlock();LairAudio.play('tap');
+    client.amount=next;picker.close();update();
+  };
+  $('closePicker').onclick=()=>{LairAudio.unlock();LairAudio.play('tap');picker.close();};
+  picker.addEventListener('close',()=>{if(!main.hidden&&!replay)level.focus({preventScroll:true});});
   guide.oncancel=e=>e.preventDefault();
   $('enter').onclick=enter;
   $('rules').onclick=$('learn').onclick=()=>Guide.rules(client);
@@ -230,7 +272,7 @@
   dial.onclick=spin;
   document.addEventListener('keydown',e=>{
     if(e.repeat&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();return;}
-    if(e.code!=='Space'||e.altKey||e.metaKey||e.ctrlKey||e.target===level)return;
+    if(e.code!=='Space'||e.altKey||e.metaKey||e.ctrlKey||e.target.closest?.('#amountBox'))return;
     if(document.querySelector('dialog[open]'))return;
     e.preventDefault();if(!client.jurisdiction.disabledSpacebar&&(!replay||e.target===dial))spin();
   });

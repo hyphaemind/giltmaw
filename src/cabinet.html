@@ -27,7 +27,6 @@
     </div>
     <div id="replayData" hidden></div>
     <div class="actions"><button id="learn">Game rules</button><button id="enter" class="gold">Enter the lair</button></div>
-    <small class="note" id="summary"></small>
   </div>
 </dialog>
 <dialog id="book" aria-label="Hunt guide">
@@ -36,6 +35,7 @@
   <div class="book-nav"><button id="previous" aria-label="Previous page">‹</button><span id="pageNo"></span><button id="next" aria-label="Next page">›</button></div>
 </dialog>
 <dialog id="errorBox" aria-labelledby="problem"><h2 id="problem">Round interrupted</h2><p id="reason"></p><button id="retry" class="gold">Reconnect</button></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle"><div class="picker-head"><strong id="pickerTitle">Select amount</strong><button id="closePicker" aria-label="Close">×</button></div><div id="amounts"></div></dialog>
 <main hidden>
   <section class="cab" aria-label="Jadefang's lair">
     <aside class="portrait"><div class="brand" role="img" aria-label="Jadefang"></div><div class="plate" role="img" aria-label="Jadefang, the emerald dragon">@@DRAGON@@</div><div id="tiers" aria-label="Line multipliers"></div></aside>
@@ -46,7 +46,7 @@
   <div class="dock">
     <button id="rules" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/></svg></button>
     <div class="value" id="wallet"><small id="balanceName">Balance</small><b id="balance"></b></div>
-    <div class="value" id="amountBox"><small id="amountName">Play</small><b id="cost"></b><select id="level" aria-label="Play amount"></select></div>
+    <div id="amountBox"><div class="value amount-value"><small id="amountName">Play<span> amount</span></small><b id="cost"></b><button id="level" aria-haspopup="dialog" aria-controls="picker" aria-label="Play amount"></button></div><div class="steps"><button id="higher" aria-label="Increase play amount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button id="lower" aria-label="Decrease play amount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
     <button class="value" id="receipt" title="Round details" aria-label="Round details"><small>Win</small><b id="win"></b></button>
     <div class="value" id="remaining"><small>Free</small><b id="spins"></b></div>
     <button id="spin" class="gold"><span>Spin</span></button>

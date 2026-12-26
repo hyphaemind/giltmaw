@@ -21,15 +21,24 @@ async function screen(browser,[width,height,id]){
   const enter=p.locator('#enter'), spin=p.locator('#spin');
   assert(!await spin.isVisible());
   await p.keyboard.press('Space');assert(await enter.isVisible());
-  await fit(p,'#guide,#enter,#learn,#summary,.intro');
+  assert.doesNotMatch(await p.locator('#guide').innerText(),/Recorded demo|RTP|Maximum/i);
+  await fit(p,'#guide,#enter,#learn,.intro');
   await p.locator('#learn').click();
   for(let i=0;i<7;i++){
    await fit(p,'#book,#paper,#chapter,#next');
+   if(i===4)assert.match(await p.locator('#paper').innerText(),/RTP 96\.34999%.*117\.8×/);
    await p.keyboard.press('ArrowRight');
   }
   await p.keyboard.press('Escape');await enter.click();
   assert.equal(await p.locator('.cell').count(),20);
   assert.equal(await p.locator('#balance').innerText(),'1,000.00');
+  for(const id of ['level','higher','lower']){
+   const hit=await p.locator('#'+id).evaluate(el=>{
+    const {x,y,width,height}=el.getBoundingClientRect();
+    return width>=24&&height>=24&&el.contains(document.elementFromPoint(x+width/2,y+height/2));
+   });
+   assert(hit,`Amount control ${id} is too small or covered`);
+  }
   await p.locator('#rules').focus();await p.keyboard.press('Space');
   await p.waitForFunction(()=>document.querySelector('#spin').dataset.state==='ready'&&document.querySelector('#receipt').disabled===false,null,{timeout:12000});
   const pair=await p.locator('#balance,#win').allTextContents();assert.deepEqual(pair,expected.get(id));
@@ -41,7 +50,13 @@ async function screen(browser,[width,height,id]){
   await fit(p,'#paper,#book,#next');
   if(id===66)assert.match(await p.locator('#paper').innerText(),/Dragonfire/);
   await p.keyboard.press('Escape');
-  await p.locator('#level').selectOption('2500000');
+  const net=await p.locator('#detail').innerText();
+  await p.click('#level');
+  await fit(p,'#picker,#amounts,#amounts button,#closePicker');
+  await p.locator('#amounts [data-amount="2500000"]').click();
+  assert.equal(await p.locator('#cost').innerText(),'2.50');
+  assert.deepEqual(await p.locator('#balance,#win').allTextContents(),pair);
+  assert.equal(await p.locator('#detail').innerText(),net);
   await spin.click();
   await p.waitForFunction(()=>!document.getElementById('spin').disabled);
   const units=s=>Math.round(Number(s.replaceAll(',',''))*100);
@@ -56,6 +71,25 @@ async function compactSocial(browser){
   await p.addStyleTag({content:':root{--ui:Arial,sans-serif}'});
   await p.tap('#enter');
   await fit(p,'.dock,.value small,#verdict,#detail');
+  await p.tap('#level');
+  assert.equal(await p.locator('#amounts button:focus').innerText(),'1.00 SC');
+  await p.tap('#amounts [data-amount="100000"]');
+  assert(await p.isDisabled('#lower'));
+  await p.tap('#higher');
+  assert.equal(await p.locator('#cost').innerText(),'0.20 SC');
+  await p.locator('#lower').press('Space');
+  assert(await p.isDisabled('#lower'));
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'level');
+  await p.keyboard.press('Space');
+  await p.locator('#amounts [data-amount="5000000"]').press('Enter');
+  await p.locator('#higher').press('Enter');
+  assert(await p.isDisabled('#higher'));
+  assert.equal(await p.locator('#cost').innerText(),'10.00 SC');
+  await p.tap('#level');await p.tap('#closePicker');
+  assert.equal(await p.locator('#cost').innerText(),'10.00 SC');
+  await p.tap('#level');await p.tap('#amounts [data-amount="1000000"]');
+  assert.equal(await p.locator('#balance').innerText(),'1,000.00 SC');
+  assert(await p.isDisabled('#receipt'));
   await p.tap('#spin');
   await p.locator('#receipt:enabled').waitFor();
   assert.deepEqual(await p.locator('#balance,#win').allTextContents(),['1,101.90 SC','102.90 SC']);

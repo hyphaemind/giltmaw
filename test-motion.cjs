@@ -28,6 +28,7 @@ async function play(browser){
  });
  await p.click('#spin');
  await p.waitForSelector('.strip-shell');
+ assert.equal(await p.locator('#level:disabled,#higher:disabled,#lower:disabled').count(),3);
  await p.waitForSelector('.portrait[data-armor="2"]');
  await p.setViewportSize({width:844,height:390});
  await p.waitForSelector('#receipt:enabled, #errorBox[open]');
